@@ -4,268 +4,257 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ArchiAI | Architecture & Design</title>
+<title>ArchiAI | Architecture & AI</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg:#f7f5f0;
-  --white:#ffffff;
-  --gold:#b69a69;
-  --dark:#292b28;
-  --muted:#77766f;
-  --line:#e9e4da;
+  --bg:#f7f5f0;--white:#fff;--gold:#b69a69;
+  --dark:#292b28;--muted:#77766f;--line:#e9e4da;
 }
-* {box-sizing:border-box;margin:0;padding:0}
-html {scroll-behavior:smooth}
-body {
-  background:var(--bg);
-  color:var(--dark);
-  font-family:'DM Sans',sans-serif;
-  line-height:1.6;
-}
-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:22px 8%;
-  background:rgba(255,255,255,.9);
-  border-bottom:1px solid var(--line);
-}
-.logo {
-  font-family:'Playfair Display',serif;
-  font-size:27px;
-  font-weight:700;
-}
-.logo span {color:var(--gold)}
-nav {display:flex;gap:28px;align-items:center}
-nav a {
-  color:var(--dark);
-  text-decoration:none;
-  font-size:14px;
-}
-nav a:hover {color:var(--gold)}
-.btn {
-  display:inline-block;
-  background:var(--gold);
-  color:white;
-  padding:13px 23px;
-  border-radius:4px;
-  text-decoration:none;
-  font-size:14px;
-  transition:.2s;
-}
-.btn:hover {background:#967b4e}
-.hero {
-  padding:85px 8%;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:50px;
-  align-items:center;
-}
-.eyebrow {
-  color:var(--gold);
-  text-transform:uppercase;
-  letter-spacing:3px;
-  font-size:11px;
-  font-weight:700;
-}
-h1,h2,h3 {font-family:'Playfair Display',serif}
-h1 {
-  font-size:clamp(42px,5vw,67px);
-  line-height:1.12;
-  margin:22px 0;
-  font-weight:500;
-}
-h1 span {color:var(--gold)}
-.hero p,.section-text {
-  color:var(--muted);
-  max-width:480px;
-  font-size:16px;
-}
-.hero .btn {margin-top:30px}
-.hero img {
-  width:100%;
-  height:440px;
-  object-fit:cover;
-  border-radius:4px;
-}
-section {padding:75px 8%}
-.section-head {margin-bottom:38px}
-.section-head h2 {
-  font-size:40px;
-  margin:12px 0;
-}
-.cards {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
-}
-.card {
-  background:var(--white);
-  border:1px solid var(--line);
-  padding:30px;
-  border-radius:5px;
-}
-.card .number {
-  color:var(--gold);
-  font-size:13px;
-  letter-spacing:2px;
-}
-.card h3 {font-size:23px;margin:18px 0 10px}
-.card p {color:var(--muted);font-size:14px}
-.gallery {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:22px;
-}
-.gallery img {
-  width:100%;
-  height:310px;
-  object-fit:cover;
-  border-radius:4px;
-}
-.workflow {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:25px;
-}
-.step {border-top:1px solid var(--gold);padding-top:20px}
-.step strong {color:var(--gold);font-size:13px}
-.step h3 {font-size:23px;margin:12px 0}
-.step p {color:var(--muted);font-size:14px}
-.cta {
-  text-align:center;
-  background:#eee9df;
-}
-.cta h2 {font-size:42px;margin:15px 0}
-.cta p {color:var(--muted);margin-bottom:25px}
-footer {
-  padding:30px 8%;
-  display:flex;
-  justify-content:space-between;
-  gap:20px;
-  flex-wrap:wrap;
-  color:var(--muted);
-  font-size:13px;
-}
-@media(max-width:750px) {
-  header {padding:18px 5%;flex-wrap:wrap;gap:15px}
-  nav {gap:13px;flex-wrap:wrap}
-  nav a {font-size:12px}
-  .hero {grid-template-columns:1fr;padding:55px 6%;gap:30px}
-  .hero img {height:300px}
-  section {padding:55px 6%}
-  .cards,.workflow {grid-template-columns:1fr}
-  .gallery {grid-template-columns:1fr}
-  .gallery img {height:240px}
-  .section-head h2,.cta h2 {font-size:32px}
-  footer {padding:25px 6%}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--dark);font-family:'DM Sans',sans-serif;line-height:1.6}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 8%;background:white;border-bottom:1px solid var(--line)}
+.logo{font:700 27px 'Playfair Display',serif}
+.logo span,h1 span{color:var(--gold)}
+nav{display:flex;gap:24px;align-items:center}
+nav a{color:var(--dark);text-decoration:none;font-size:14px}
+.btn{display:inline-block;background:var(--gold);color:white;padding:12px 22px;border:0;border-radius:4px;text-decoration:none;cursor:pointer;font:600 14px 'DM Sans',sans-serif}
+.btn:hover{background:#967b4e}
+.hero{padding:75px 8%;display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:700}
+h1,h2,h3{font-family:'Playfair Display',serif}
+h1{font-size:clamp(40px,5vw,65px);line-height:1.12;margin:20px 0}
+.hero p,.section-text{color:var(--muted);max-width:480px}
+.hero img{width:100%;height:420px;object-fit:cover;border-radius:4px}
+section{padding:65px 8%}
+.section-head{margin-bottom:32px}
+.section-head h2{font-size:38px;margin:10px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:white;border:1px solid var(--line);padding:28px;border-radius:5px}
+.card small{color:var(--gold);letter-spacing:2px}
+.card h3{font-size:23px;margin:15px 0 8px}
+.card p{color:var(--muted);font-size:14px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.gallery img{width:100%;height:280px;object-fit:cover}
+.auth-section{background:#eee9df}
+.auth-wrap{max-width:480px;margin:auto;background:white;padding:32px;border:1px solid var(--line);border-radius:6px}
+.auth-wrap h2{font-size:32px;margin:8px 0 20px}
+.tabs{display:flex;gap:10px;margin-bottom:22px}
+.tabs button{flex:1;padding:11px;border:1px solid var(--line);background:white;cursor:pointer;border-radius:4px;font-weight:600}
+.tabs button.active{background:var(--gold);color:white;border-color:var(--gold)}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:13px;margin-bottom:6px}
+.field input{width:100%;padding:13px;border:1px solid var(--line);border-radius:4px;font:15px 'DM Sans',sans-serif}
+.field input:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+.auth-wrap .btn{width:100%;margin-top:8px}
+#message{font-size:13px;margin-top:15px;color:#6d674f;overflow-wrap:anywhere}
+#dashboard{display:none;text-align:center}
+#dashboard h2{font-size:32px;margin:10px}
+#dashboard p{color:var(--muted);margin-bottom:20px}
+.cta{text-align:center;background:#eee9df}
+.cta h2{font-size:38px;margin:12px}
+footer{padding:28px 8%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+@media(max-width:750px){
+ header{padding:16px 5%;flex-wrap:wrap;gap:12px}
+ nav{gap:13px;flex-wrap:wrap}
+ nav a{font-size:12px}
+ .hero{grid-template-columns:1fr;padding:48px 6%;gap:25px}
+ .hero img{height:270px}
+ section{padding:48px 6%}
+ .cards{grid-template-columns:1fr}
+ .gallery{grid-template-columns:1fr}
+ .gallery img{height:230px}
+ .section-head h2{font-size:31px}
+ .auth-wrap{padding:23px}
+ footer{padding:24px 6%}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">Archi<span>AI</span></div>
-  <nav>
-    <a href="#about">О проекте</a>
-    <a href="#features">Возможности</a>
-    <a href="#gallery">Проекты</a>
-    <a href="#contact" class="btn">Начать</a>
-  </nav>
+ <div class="logo">Archi<span>AI</span></div>
+ <nav>
+  <a href="#about">О проекте</a>
+  <a href="#features">Возможности</a>
+  <a href="#account">Аккаунт</a>
+ </nav>
 </header>
 
 <main>
 <section class="hero">
-  <div>
-    <div class="eyebrow">Architecture meets artificial intelligence</div>
-    <h1>Создавай пространство <span>будущего</span></h1>
-    <p>ArchiAI объединяет архитектуру, современные технологии и искусственный интеллект. Превращай идеи в продуманные архитектурные решения.</p>
-    <a href="#features" class="btn">Исследовать возможности</a>
-  </div>
-  <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000" alt="Современный архитектурный интерьер">
+ <div>
+  <div class="eyebrow">Architecture meets artificial intelligence</div>
+  <h1>Создавай пространство <span>будущего</span></h1>
+  <p>ArchiAI объединяет архитектуру, современные технологии и искусственный интеллект. Превращай идеи в продуманные архитектурные решения.</p>
+  <a href="#account" class="btn" style="margin-top:25px">Начать работу</a>
+ </div>
+ <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000" alt="Современный интерьер">
 </section>
 
 <section id="about">
-  <div class="section-head">
-    <div class="eyebrow">About ArchiAI</div>
-    <h2>Новая эра архитектурного дизайна</h2>
-    <p class="section-text">Наша цель — сделать процесс проектирования более понятным, доступным и эффективным с помощью искусственного интеллекта.</p>
-  </div>
+ <div class="section-head">
+  <div class="eyebrow">About ArchiAI</div>
+  <h2>Новая эра архитектурного дизайна</h2>
+  <p class="section-text">Наша цель — сделать процесс проектирования более понятным, доступным и эффективным с помощью искусственного интеллекта.</p>
+ </div>
 </section>
 
 <section id="features">
-  <div class="section-head">
-    <div class="eyebrow">Our capabilities</div>
-    <h2>Возможности платформы</h2>
-  </div>
-  <div class="cards">
-    <div class="card">
-      <div class="number">01 / PLANNING</div>
-      <h3>Планирование</h3>
-      <p>Создание концепций и функциональных планировочных решений для помещений.</p>
-    </div>
-    <div class="card">
-      <div class="number">02 / AI DESIGN</div>
-      <h3>AI-дизайн</h3>
-      <p>Использование искусственного интеллекта для поиска идей и дизайнерских решений.</p>
-    </div>
-    <div class="card">
-      <div class="number">03 / VISUALIZATION</div>
-      <h3>Визуализация</h3>
-      <p>Представление архитектурных идей через визуальные образы и референсы.</p>
-    </div>
-  </div>
-</section>
-
-<section id="gallery">
-  <div class="section-head">
-    <div class="eyebrow">Inspiration</div>
-    <h2>Пространство для вдохновения</h2>
-  </div>
-  <div class="gallery">
-    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900" alt="Современный интерьер">
-    <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=900" alt="Архитектурный интерьер">
-  </div>
+ <div class="section-head">
+  <div class="eyebrow">Our capabilities</div>
+  <h2>Возможности платформы</h2>
+ </div>
+ <div class="cards">
+  <div class="card"><small>01 / PLANNING</small><h3>Планирование</h3><p>Создание концепций и функциональных планировочных решений.</p></div>
+  <div class="card"><small>02 / AI DESIGN</small><h3>AI-дизайн</h3><p>Поиск идей и дизайнерских решений с помощью ИИ.</p></div>
+  <div class="card"><small>03 / VISUALIZATION</small><h3>Визуализация</h3><p>Представление архитектурных идей через визуальные образы.</p></div>
+ </div>
 </section>
 
 <section>
-  <div class="section-head">
-    <div class="eyebrow">How it works</div>
-    <h2>Как работает ArchiAI</h2>
-  </div>
-  <div class="workflow">
-    <div class="step">
-      <strong>STEP 01</strong>
-      <h3>Идея</h3>
-      <p>Определи задачу, назначение и стиль будущего пространства.</p>
-    </div>
-    <div class="step">
-      <strong>STEP 02</strong>
-      <h3>Проектирование</h3>
-      <p>Изучи возможные решения и используй интеллектуальные инструменты.</p>
-    </div>
-    <div class="step">
-      <strong>STEP 03</strong>
-      <h3>Результат</h3>
-      <p>Сформируй концепцию и подготовь проект к дальнейшей разработке.</p>
-    </div>
-  </div>
+ <div class="section-head">
+  <div class="eyebrow">Inspiration</div>
+  <h2>Пространство для вдохновения</h2>
+ </div>
+ <div class="gallery">
+  <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900" alt="Интерьер">
+  <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=900" alt="Архитектура">
+ </div>
 </section>
 
-<section class="cta" id="contact">
-  <div class="eyebrow">Your ideas matter</div>
-  <h2>Создай своё пространство</h2>
-  <p>Открой новые возможности архитектуры вместе с ArchiAI.</p>
-  <a href="#features" class="btn">Узнать больше</a>
+<section class="auth-section" id="account">
+ <div class="auth-wrap">
+  <div id="authForms">
+   <div class="eyebrow">Your ArchiAI account</div>
+   <h2 id="formTitle">Добро пожаловать</h2>
+   <div class="tabs">
+    <button id="loginTab" class="active" type="button">Войти</button>
+    <button id="signupTab" type="button">Регистрация</button>
+   </div>
+   <form id="authForm">
+    <div class="field">
+     <label for="email">Электронная почта</label>
+     <input id="email" type="email" placeholder="name@example.com" required>
+    </div>
+    <div class="field">
+     <label for="password">Пароль</label>
+     <input id="password" type="password" placeholder="Минимум 8 символов" minlength="8" required>
+    </div>
+    <button class="btn" id="submitBtn" type="submit">Войти</button>
+   </form>
+   <div id="message" role="status"></div>
+  </div>
+  <div id="dashboard">
+   <div class="eyebrow">Personal workspace</div>
+   <h2>Добро пожаловать!</h2>
+   <p id="userEmail"></p>
+   <p>Твой личный кабинет ArchiAI готов.</p>
+   <button class="btn" id="logoutBtn" type="button">Выйти из аккаунта</button>
+  </div>
+ </div>
+</section>
+
+<section class="cta">
+ <div class="eyebrow">Your ideas matter</div>
+ <h2>Создай своё пространство</h2>
+ <p>Открой новые возможности архитектуры вместе с ArchiAI.</p>
+ <a href="#account" class="btn">Присоединиться</a>
 </section>
 </main>
 
 <footer>
-  <div class="logo">Archi<span>AI</span></div>
-  <div>Architecture · Technology · Innovation</div>
-  <div>© 2026 ArchiAI. All rights reserved.</div>
+ <div class="logo">Archi<span>AI</span></div>
+ <div>Architecture · Technology · Innovation</div>
+ <div>© 2026 ArchiAI</div>
 </footer>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://rsnahneahecvbfoquzsu.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_g8KGZBzJLUW457YgN8sAzQ_wGmFPRJx';
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const authForm = document.getElementById('authForm');
+const loginTab = document.getElementById('loginTab');
+const signupTab = document.getElementById('signupTab');
+const formTitle = document.getElementById('formTitle');
+const submitBtn = document.getElementById('submitBtn');
+const message = document.getElementById('message');
+const authForms = document.getElementById('authForms');
+const dashboard = document.getElementById('dashboard');
+const userEmail = document.getElementById('userEmail');
+
+let mode = 'login';
+
+function setMode(newMode) {
+ mode = newMode;
+ message.textContent = '';
+ loginTab.classList.toggle('active', mode === 'login');
+ signupTab.classList.toggle('active', mode === 'signup');
+ formTitle.textContent = mode === 'login' ? 'Добро пожаловать' : 'Создать аккаунт';
+ submitBtn.textContent = mode === 'login' ? 'Войти' : 'Зарегистрироваться';
+}
+
+loginTab.addEventListener('click', () => setMode('login'));
+signupTab.addEventListener('click', () => setMode('signup'));
+
+authForm.addEventListener('submit', async (event) => {
+ event.preventDefault();
+ message.textContent = 'Подождите...';
+ submitBtn.disabled = true;
+
+ const email = document.getElementById('email').value.trim();
+ const password = document.getElementById('password').value;
+
+ try {
+  if (mode === 'signup') {
+   const { data, error } = await supabase.auth.signUp({ email, password });
+   if (error) throw error;
+
+   if (data.session) {
+    message.textContent = 'Регистрация успешна!';
+   } else {
+    message.textContent = 'Проверьте почту и подтвердите регистрацию по ссылке.';
+   }
+  } else {
+   const { error } = await supabase.auth.signInWithPassword({ email, password });
+   if (error) throw error;
+   message.textContent = 'Вход выполнен!';
+  }
+ } catch (error) {
+  message.textContent = 'Ошибка: ' + error.message;
+ } finally {
+  submitBtn.disabled = false;
+ }
+});
+
+document.getElementById('logoutBtn').addEventListener('click', async () => {
+ const { error } = await supabase.auth.signOut();
+ if (error) message.textContent = error.message;
+});
+
+async function updateScreen(session) {
+ if (session) {
+  authForms.style.display = 'none';
+  dashboard.style.display = 'block';
+  userEmail.textContent = session.user.email;
+ } else {
+  authForms.style.display = 'block';
+  dashboard.style.display = 'none';
+ }
+}
+
+supabase.auth.onAuthStateChange((_event, session) => {
+ updateScreen(session);
+});
+
+const { data: { session } } = await supabase.auth.getSession();
+updateScreen(session);
+</script>
 
 </body>
 </html>
