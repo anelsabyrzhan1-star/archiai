@@ -4,353 +4,267 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ArchiAI Studio | Architecture Reimagined</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>ArchiAI | Architecture & Design</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
 <style>
 :root {
-  --bg: #f7f6f2;
-  --dark: #202720;
-  --green: #35483b;
-  --muted: #777b72;
-  --line: #e5e3db;
-  --gold: #a38d68;
+  --bg:#f7f5f0;
+  --white:#ffffff;
+  --gold:#b69a69;
+  --dark:#292b28;
+  --muted:#77766f;
+  --line:#e9e4da;
 }
-* { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior:smooth; }
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
 body {
   background:var(--bg);
   color:var(--dark);
   font-family:'DM Sans',sans-serif;
+  line-height:1.6;
 }
-a { color:inherit; text-decoration:none; }
 header {
-  height:82px;
-  padding:0 7%;
   display:flex;
-  align-items:center;
   justify-content:space-between;
-  background:rgba(247,246,242,.96);
+  align-items:center;
+  padding:22px 8%;
+  background:rgba(255,255,255,.9);
   border-bottom:1px solid var(--line);
 }
 .logo {
-  font-size:25px;
+  font-family:'Playfair Display',serif;
+  font-size:27px;
   font-weight:700;
-  letter-spacing:-1px;
 }
-.logo span { color:var(--gold); }
-nav { display:flex; gap:35px; align-items:center; }
-nav a { font-size:13px; color:#555b52; }
-nav a:hover { color:var(--gold); }
-.nav-btn {
-  background:var(--dark);
+.logo span {color:var(--gold)}
+nav {display:flex;gap:28px;align-items:center}
+nav a {
+  color:var(--dark);
+  text-decoration:none;
+  font-size:14px;
+}
+nav a:hover {color:var(--gold)}
+.btn {
+  display:inline-block;
+  background:var(--gold);
   color:white;
-  padding:13px 22px;
-  font-size:12px;
-  border-radius:3px;
+  padding:13px 23px;
+  border-radius:4px;
+  text-decoration:none;
+  font-size:14px;
+  transition:.2s;
 }
+.btn:hover {background:#967b4e}
 .hero {
-  padding:75px 7% 85px;
+  padding:85px 8%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
 }
 .eyebrow {
-  font-size:10px;
-  letter-spacing:4px;
   color:var(--gold);
-  font-weight:700;
-  margin-bottom:24px;
-}
-.hero h1 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(48px,7vw,88px);
-  line-height:1.08;
-  font-weight:500;
-  max-width:850px;
-  letter-spacing:-2px;
-}
-.hero h1 em {
-  color:var(--gold);
-  font-weight:500;
-}
-.hero-bottom {
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:30px;
-  margin-top:35px;
-}
-.hero-bottom p {
-  color:var(--muted);
-  max-width:430px;
-  line-height:1.8;
-  font-size:14px;
-}
-.primary-btn {
-  background:var(--green);
-  color:white;
-  padding:17px 28px;
-  display:inline-block;
-  font-size:12px;
-  letter-spacing:.5px;
-  transition:.3s;
-}
-.primary-btn:hover { background:#202720; }
-.hero-image {
-  margin:0 7%;
-  height:480px;
-  overflow:hidden;
-  position:relative;
-  background:#d5d0c4;
-}
-.hero-image img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-.image-caption {
-  position:absolute;
-  bottom:25px;
-  left:25px;
-  background:rgba(32,39,32,.85);
-  color:white;
-  padding:14px 19px;
-  font-size:11px;
-  letter-spacing:1px;
-}
-.section {
-  padding:100px 7%;
-}
-.section-label {
-  color:var(--gold);
+  text-transform:uppercase;
   letter-spacing:3px;
-  font-size:10px;
+  font-size:11px;
   font-weight:700;
-  margin-bottom:18px;
 }
-.section-title {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(36px,5vw,56px);
+h1,h2,h3 {font-family:'Playfair Display',serif}
+h1 {
+  font-size:clamp(42px,5vw,67px);
+  line-height:1.12;
+  margin:22px 0;
   font-weight:500;
-  margin-bottom:18px;
 }
-.section-desc {
+h1 span {color:var(--gold)}
+.hero p,.section-text {
   color:var(--muted);
-  font-size:14px;
-  line-height:1.8;
-  max-width:490px;
+  max-width:480px;
+  font-size:16px;
 }
-.features {
+.hero .btn {margin-top:30px}
+.hero img {
+  width:100%;
+  height:440px;
+  object-fit:cover;
+  border-radius:4px;
+}
+section {padding:75px 8%}
+.section-head {margin-bottom:38px}
+.section-head h2 {
+  font-size:40px;
+  margin:12px 0;
+}
+.cards {
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:18px;
-  margin-top:50px;
+  gap:22px;
 }
-.feature {
-  padding:32px 27px;
-  background:#fff;
+.card {
+  background:var(--white);
   border:1px solid var(--line);
-  min-height:205px;
-  transition:.3s;
+  padding:30px;
+  border-radius:5px;
 }
-.feature:hover {
-  transform:translateY(-5px);
-  border-color:var(--gold);
-}
-.number {
-  font-size:12px;
+.card .number {
   color:var(--gold);
-  margin-bottom:35px;
-}
-.feature h3 {
-  font-size:18px;
-  margin-bottom:12px;
-}
-.feature p {
-  color:var(--muted);
   font-size:13px;
-  line-height:1.7;
+  letter-spacing:2px;
 }
-.dark-section {
-  background:var(--dark);
-  color:white;
-  padding:90px 7%;
+.card h3 {font-size:23px;margin:18px 0 10px}
+.card p {color:var(--muted);font-size:14px}
+.gallery {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
 }
-.dark-section .section-desc { color:#b5b9af; }
-.dark-content {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:35px;
-}
-.dark-content .section-title { max-width:550px; }
-.dark-section .primary-btn {
-  background:#c1ad8a;
-  color:#202720;
+.gallery img {
+  width:100%;
+  height:310px;
+  object-fit:cover;
+  border-radius:4px;
 }
 .workflow {
-  margin-top:45px;
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:25px;
 }
-.step {
-  border-top:1px solid #647064;
-  padding-top:22px;
+.step {border-top:1px solid var(--gold);padding-top:20px}
+.step strong {color:var(--gold);font-size:13px}
+.step h3 {font-size:23px;margin:12px 0}
+.step p {color:var(--muted);font-size:14px}
+.cta {
+  text-align:center;
+  background:#eee9df;
 }
-.step b {
-  color:#c1ad8a;
-  font-size:12px;
-}
-.step h3 { margin:15px 0 10px; font-size:17px; }
-.step p { color:#b5b9af; font-size:13px; line-height:1.7; }
+.cta h2 {font-size:42px;margin:15px 0}
+.cta p {color:var(--muted);margin-bottom:25px}
 footer {
-  padding:30px 7%;
+  padding:30px 8%;
   display:flex;
   justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  font-size:12px;
+  gap:20px;
+  flex-wrap:wrap;
   color:var(--muted);
+  font-size:13px;
 }
-footer strong { color:var(--dark); font-size:19px; }
-@media(max-width:700px) {
-  header { height:70px; padding:0 5%; }
-  nav { gap:13px; }
-  nav a { font-size:11px; }
-  .nav-btn { padding:11px 12px; font-size:10px; }
-  .logo { font-size:21px; }
-  .hero { padding:65px 6% 45px; }
-  .hero h1 { letter-spacing:-1px; }
-  .hero-bottom { align-items:start; flex-direction:column; }
-  .hero-image { margin:0 6%; height:300px; }
-  .section { padding:70px 6%; }
-  .features { grid-template-columns:1fr; }
-  .feature { min-height:160px; }
-  .number { margin-bottom:20px; }
-  .dark-section { padding:70px 6%; }
-  .dark-content { flex-direction:column; align-items:start; }
-  .workflow { grid-template-columns:1fr; }
-  footer { padding:25px 6%; flex-direction:column; align-items:start; }
+@media(max-width:750px) {
+  header {padding:18px 5%;flex-wrap:wrap;gap:15px}
+  nav {gap:13px;flex-wrap:wrap}
+  nav a {font-size:12px}
+  .hero {grid-template-columns:1fr;padding:55px 6%;gap:30px}
+  .hero img {height:300px}
+  section {padding:55px 6%}
+  .cards,.workflow {grid-template-columns:1fr}
+  .gallery {grid-template-columns:1fr}
+  .gallery img {height:240px}
+  .section-head h2,.cta h2 {font-size:32px}
+  footer {padding:25px 6%}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <a class="logo" href="#">Archi<span>AI.</span></a>
+  <div class="logo">Archi<span>AI</span></div>
   <nav>
     <a href="#about">О проекте</a>
     <a href="#features">Возможности</a>
-    <a href="#process">Процесс</a>
-    <a class="nav-btn" href="#start">Начать проект</a>
+    <a href="#gallery">Проекты</a>
+    <a href="#contact" class="btn">Начать</a>
   </nav>
 </header>
 
 <main>
 <section class="hero">
-  <div class="eyebrow">ARCHITECTURE · INTELLIGENCE · DESIGN</div>
-  <h1>Пространство<br>начинается с <em>идеи.</em></h1>
-  <div class="hero-bottom">
-    <p>
-      ArchiAI — интеллектуальная платформа,
-      объединяющая архитектурное мышление,
-      современные технологии и искусственный интеллект.
-      Создавайте пространства с новым подходом.
-    </p>
-    <a class="primary-btn" href="#start">ИССЛЕДОВАТЬ ПЛАТФОРМУ ↗</a>
+  <div>
+    <div class="eyebrow">Architecture meets artificial intelligence</div>
+    <h1>Создавай пространство <span>будущего</span></h1>
+    <p>ArchiAI объединяет архитектуру, современные технологии и искусственный интеллект. Превращай идеи в продуманные архитектурные решения.</p>
+    <a href="#features" class="btn">Исследовать возможности</a>
+  </div>
+  <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000" alt="Современный архитектурный интерьер">
+</section>
+
+<section id="about">
+  <div class="section-head">
+    <div class="eyebrow">About ArchiAI</div>
+    <h2>Новая эра архитектурного дизайна</h2>
+    <p class="section-text">Наша цель — сделать процесс проектирования более понятным, доступным и эффективным с помощью искусственного интеллекта.</p>
   </div>
 </section>
 
-<div class="hero-image">
-  <img
-    src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85"
-    alt="Современный архитектурный интерьер">
-  <div class="image-caption">01 / CONTEMPORARY ARCHITECTURE</div>
-</div>
-
-<section class="section" id="about">
-  <div class="section-label">01 — О ПЛАТФОРМЕ</div>
-  <h2 class="section-title">Новый взгляд<br>на проектирование.</h2>
-  <p class="section-desc">
-    Мы объединяем архитектурное проектирование
-    и интеллектуальные инструменты, чтобы
-    сделать процесс создания пространства
-    более доступным, понятным и эффективным.
-  </p>
-</section>
-
-<section class="section" id="features" style="padding-top:0">
-  <div class="section-label">02 — ВОЗМОЖНОСТИ</div>
-  <h2 class="section-title">Инструменты для идей.</h2>
-
-  <div class="features">
-    <article class="feature">
+<section id="features">
+  <div class="section-head">
+    <div class="eyebrow">Our capabilities</div>
+    <h2>Возможности платформы</h2>
+  </div>
+  <div class="cards">
+    <div class="card">
       <div class="number">01 / PLANNING</div>
       <h3>Планирование</h3>
-      <p>Создание функциональных планировочных решений с учётом параметров помещения.</p>
-    </article>
-    <article class="feature">
+      <p>Создание концепций и функциональных планировочных решений для помещений.</p>
+    </div>
+    <div class="card">
       <div class="number">02 / AI DESIGN</div>
-      <h3>Искусственный интеллект</h3>
-      <p>Интеллектуальные рекомендации и помощь при разработке архитектурных идей.</p>
-    </article>
-    <article class="feature">
-      <div class="number">03 / VISUAL</div>
+      <h3>AI-дизайн</h3>
+      <p>Использование искусственного интеллекта для поиска идей и дизайнерских решений.</p>
+    </div>
+    <div class="card">
+      <div class="number">03 / VISUALIZATION</div>
       <h3>Визуализация</h3>
-      <p>Наглядное представление проектных решений и концепций пространства.</p>
-    </article>
+      <p>Представление архитектурных идей через визуальные образы и референсы.</p>
+    </div>
   </div>
 </section>
 
-<section class="dark-section" id="process">
-  <div class="dark-content">
-    <div>
-      <div class="section-label">03 — WORKFLOW</div>
-      <h2 class="section-title">От идеи<br>к пространству.</h2>
-      <p class="section-desc">
-        Понятный процесс работы над архитектурным проектом.
-      </p>
-    </div>
-    <a href="#start" class="primary-btn">НАЧАТЬ РАБОТУ ↗</a>
+<section id="gallery">
+  <div class="section-head">
+    <div class="eyebrow">Inspiration</div>
+    <h2>Пространство для вдохновения</h2>
   </div>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900" alt="Современный интерьер">
+    <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=900" alt="Архитектурный интерьер">
+  </div>
+</section>
 
+<section>
+  <div class="section-head">
+    <div class="eyebrow">How it works</div>
+    <h2>Как работает ArchiAI</h2>
+  </div>
   <div class="workflow">
     <div class="step">
-      <b>STEP 01</b>
-      <h3>Параметры</h3>
-      <p>Определите назначение, размеры и основные требования помещения.</p>
+      <strong>STEP 01</strong>
+      <h3>Идея</h3>
+      <p>Определи задачу, назначение и стиль будущего пространства.</p>
     </div>
     <div class="step">
-      <b>STEP 02</b>
+      <strong>STEP 02</strong>
       <h3>Проектирование</h3>
-      <p>Используйте инструменты платформы для разработки проектного решения.</p>
+      <p>Изучи возможные решения и используй интеллектуальные инструменты.</p>
     </div>
     <div class="step">
-      <b>STEP 03</b>
+      <strong>STEP 03</strong>
       <h3>Результат</h3>
-      <p>Сохраните и представьте разработанную архитектурную концепцию.</p>
+      <p>Сформируй концепцию и подготовь проект к дальнейшей разработке.</p>
     </div>
   </div>
 </section>
 
-<section class="section" id="start">
-  <div class="section-label">04 — ARCHIAI STUDIO</div>
-  <h2 class="section-title">Создайте свою<br>следующую идею.</h2>
-  <p class="section-desc" style="margin-bottom:28px">
-    Откройте новые возможности архитектурного проектирования.
-  </p>
-  <a href="mailto:hello@archiai.example" class="primary-btn">
-    СВЯЗАТЬСЯ С НАМИ ↗
-  </a>
+<section class="cta" id="contact">
+  <div class="eyebrow">Your ideas matter</div>
+  <h2>Создай своё пространство</h2>
+  <p>Открой новые возможности архитектуры вместе с ArchiAI.</p>
+  <a href="#features" class="btn">Узнать больше</a>
 </section>
 </main>
 
 <footer>
-  <strong>Archi<span style="color:#a38d68">AI.</span></strong>
-  <span>Architecture meets intelligence.</span>
-  <span>© 2026 ArchiAI Studio</span>
+  <div class="logo">Archi<span>AI</span></div>
+  <div>Architecture · Technology · Innovation</div>
+  <div>© 2026 ArchiAI. All rights reserved.</div>
 </footer>
 
 </body>
