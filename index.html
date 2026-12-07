@@ -151,6 +151,30 @@ footer{padding:28px 8%;display:flex;justify-content:space-between;gap:15px;flex-
    <h2>Добро пожаловать!</h2>
    <p id="userEmail"></p>
    <p>Твой личный кабинет ArchiAI готов.</p>
+    <div class="project-panel">
+  <h3>Мои архитектурные проекты</h3>
+  <p>Создай и сохрани свой проект.</p>
+
+  <input
+    id="projectTitle"
+    type="text"
+    placeholder="Название проекта"
+  >
+
+  <textarea
+    id="projectDescription"
+    placeholder="Описание проекта"
+    rows="4"
+  ></textarea>
+
+  <button class="btn" id="saveProjectBtn" type="button">
+    Сохранить проект
+  </button>
+
+  <p id="projectMessage"></p>
+
+  <div id="projectsList"></div>
+</div>
    <button class="btn" id="logoutBtn" type="button">Выйти из аккаунта</button>
   </div>
  </div>
@@ -187,6 +211,11 @@ const message = document.getElementById('message');
 const authForms = document.getElementById('authForms');
 const dashboard = document.getElementById('dashboard');
 const userEmail = document.getElementById('userEmail');
+const projectTitle = document.getElementById('projectTitle');
+const projectDescription = document.getElementById('projectDescription');
+const saveProjectBtn = document.getElementById('saveProjectBtn');
+const projectMessage = document.getElementById('projectMessage');
+const projectsList = document.getElementById('projectsList');
 
 let mode = 'login';
 
@@ -232,7 +261,75 @@ authForm.addEventListener('submit', async (event) => {
  }
 });
 
-document.getElementById('logoutBtn').addEventListener('click', async () => {
+async function loadProjects(userId) {
+ const { data, error } = await supabase
+  .from('projects')
+  .select('*')
+  .eq('user_id', userId)
+  .order('created_at', { ascending: false });
+
+ if (error) {
+  projectMessage.textContent = 'Ошибка загрузки: ' + error.message;
+  return;
+ }
+
+ projectsList.innerHTML = '';
+
+ data.forEach(project => {
+  const card = document.createElement('div');
+  card.className = 'project-card';
+
+  const title = document.createElement('h3');
+  title.textContent = project.title;
+
+  const description = document.createElement('p');
+  description.textContent = project.description || '';
+
+  card.append(title, description);
+  projectsList.appendChild(card);
+ });
+}
+  saveProjectBtn.addEventListener('click', async () => {
+ const title = projectTitle.value.trim();
+ const description = projectDescription.value.trim();
+
+ if (!title) {
+  projectMessage.textContent = 'Введите название проекта.';
+  return;
+ }
+
+ saveProjectBtn.disabled = true;
+ projectMessage.textContent = 'Сохраняем...';
+
+ try {
+  const { data: { user }, error: userError } = await supabase.auth.getUser();
+
+  if (userError) throw userError;
+  if (!user) throw new Error('Войдите в аккаунт.');
+
+  const { error } = await supabase
+   .from('projects')
+   .insert({
+    user_id: user.id,
+    title: title,
+    description: description
+   });
+
+  if (error) throw error;
+
+  projectMessage.textContent = 'Проект успешно сохранён!';
+  projectTitle.value = '';
+  projectDescription.value = '';
+
+  await loadProjects(user.id);
+
+ } catch (error) {
+  projectMessage.textContent = 'Ошибка: ' + error.message;
+ } finally {
+  saveProjectBtn.disabled = false;
+ }
+});
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
  const { error } = await supabase.auth.signOut();
  if (error) message.textContent = error.message;
 });
@@ -242,6 +339,7 @@ async function updateScreen(session) {
   authForms.style.display = 'none';
   dashboard.style.display = 'block';
   userEmail.textContent = session.user.email;
+   await loadProjects(session.user.id);
  } else {
   authForms.style.display = 'block';
   dashboard.style.display = 'none';
