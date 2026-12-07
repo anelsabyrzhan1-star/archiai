@@ -180,6 +180,52 @@ footer{padding:28px 8%;display:flex;justify-content:space-between;gap:15px;flex-
  </div>
 </section>
 
+<section id="workspace">
+ <div class="section-head">
+  <div class="eyebrow">AI ARCHITECTURE STUDIO</div>
+  <h2>Твоя архитектурная студия</h2>
+  <p class="section-text">Превращай идеи в архитектурные решения.</p>
+ </div>
+
+ <div class="cards">
+  <div class="card">
+   <small>01 / FLOOR PLANS</small>
+   <h3>Планировки</h3>
+   <p>Создание планировочных решений.</p>
+  <button class="btn tool-button" data-tool="plans">Открыть</button>
+  </div>
+
+  <div class="card">
+   <small>02 / 3D VISUALIZATION</small>
+   <h3>3D-визуализация</h3>
+   <p>Визуализация архитектурных объектов.</p>
+   <button class="btn tool-button" data-tool="visual">Открыть</button>
+  </div>
+
+  <div class="card">
+   <small>03 / INTERIOR DESIGN</small>
+   <h3>Дизайн интерьера</h3>
+   <p>Подбор стилей и материалов.</p>
+<button class="btn tool-button" data-tool="interior">Открыть</button>
+  </div>
+
+  <div class="card">
+   <small>04 / AI ASSISTANT</small>
+   <h3>AI-помощник</h3>
+   <p>Помощь в архитектурном проектировании.</p>
+<button class="btn tool-button" data-tool="assistant">Открыть</button>
+  </div>
+ </div>
+
+ <div id="toolArea" class="card" style="display:none;margin-top:25px">
+  <h3 id="toolTitle"></h3>
+  <p id="toolDescription"></p>
+  <textarea id="toolPrompt" rows="5" placeholder="Опиши свою идею..." style="width:100%;padding:14px;margin:15px 0"></textarea>
+<button class="btn" id="sendToolBtn" type="button">Отправить запрос</button>
+  <p id="toolResult"></p>
+ </div>
+</section>
+
 <section class="cta">
  <div class="eyebrow">Your ideas matter</div>
  <h2>Создай своё пространство</h2>
@@ -218,6 +264,54 @@ const projectMessage = document.getElementById('projectMessage');
 const projectsList = document.getElementById('projectsList');
 
 let mode = 'login';
+const toolButtons = document.querySelectorAll('.tool-button');
+const toolArea = document.getElementById('toolArea');
+const toolTitle = document.getElementById('toolTitle');
+const toolDescription = document.getElementById('toolDescription');
+
+const tools = {
+ plans: {
+  title: 'Создание планировки',
+  description: 'Опиши здание, его размеры и необходимые помещения.'
+ },
+ visual: {
+  title: '3D-визуализация',
+  description: 'Опиши архитектурный объект, который хочешь визуализировать.'
+ },
+ interior: {
+  title: 'Дизайн интерьера',
+  description: 'Опиши помещение, стиль и желаемые материалы.'
+ },
+ assistant: {
+  title: 'AI-помощник',
+  description: 'Задай вопрос по архитектуре и проектированию.'
+ }
+};
+
+toolButtons.forEach(button => {
+ button.addEventListener('click', () => {
+  const selectedTool = tools[button.dataset.tool];
+
+  toolTitle.textContent = selectedTool.title;
+  toolDescription.textContent = selectedTool.description;
+  toolArea.style.display = 'block';
+  toolArea.scrollIntoView({ behavior: 'smooth' });
+ });
+});
+  const sendToolBtn = document.getElementById('sendToolBtn');
+const toolPrompt = document.getElementById('toolPrompt');
+const toolResult = document.getElementById('toolResult');
+
+sendToolBtn.addEventListener('click', () => {
+ const prompt = toolPrompt.value.trim();
+
+ if (!prompt) {
+  toolResult.textContent = 'Сначала опиши свою идею.';
+  return;
+ }
+
+ toolResult.textContent = 'Запрос принят! Подключение AI будет добавлено следующим этапом.';
+});
 
 function setMode(newMode) {
  mode = newMode;
