@@ -268,6 +268,7 @@ const toolButtons = document.querySelectorAll('.tool-button');
 const toolArea = document.getElementById('toolArea');
 const toolTitle = document.getElementById('toolTitle');
 const toolDescription = document.getElementById('toolDescription');
+let currentTool = 'assistant';
 
 const tools = {
  plans: {
@@ -290,6 +291,7 @@ const tools = {
 
 toolButtons.forEach(button => {
  button.addEventListener('click', () => {
+   currentTool = button.dataset.tool;
   const selectedTool = tools[button.dataset.tool];
 
   toolTitle.textContent = selectedTool.title;
@@ -302,7 +304,7 @@ toolButtons.forEach(button => {
 const toolPrompt = document.getElementById('toolPrompt');
 const toolResult = document.getElementById('toolResult');
 
-sendToolBtn.addEventListener('click', () => {
+sendToolBtn.addEventListener('click', async () => {
  const prompt = toolPrompt.value.trim();
 
  if (!prompt) {
@@ -310,7 +312,30 @@ sendToolBtn.addEventListener('click', () => {
   return;
  }
 
- toolResult.textContent = 'Запрос принят! Подключение AI будет добавлено следующим этапом.';
+ sendToolBtn.disabled = true;
+ toolResult.textContent = 'ArchiAI готовит ответ...';
+
+ try {
+  const { data, error } = await supabase.functions.invoke(
+   'archiai-assistant',
+   {
+    body: {
+     prompt: prompt,
+     tool: currentTool
+    }
+   }
+  );
+
+  if (error) throw error;
+  if (data.error) throw new Error(data.error);
+
+  toolResult.textContent = data.reply;
+
+ } catch (error) {
+  toolResult.textContent = 'Ошибка: ' + error.message;
+ } finally {
+  sendToolBtn.disabled = false;
+ }
 });
 
 function setMode(newMode) {
