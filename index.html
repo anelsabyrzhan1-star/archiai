@@ -171,6 +171,29 @@ footer{padding:24px 6%}
 </div>
 </div>
 </section>
+<div id="adminPanel" style="display:none;margin-top:30px;background:white;border:1px solid var(--line);padding:25px;border-radius:6px">
+  <div class="eyebrow">ADMINISTRATION</div>
+  <h2 style="font-size:30px;margin:10px 0">Панель администратора</h2>
+  <p class="section-text">Управление платформой ArchiAI</p>
+
+  <div class="cards" style="margin-top:20px">
+    <div class="card">
+      <div class="icon">👤</div>
+      <h3>Администратор</h3>
+      <p id="adminEmail"></p>
+    </div>
+    <div class="card">
+      <div class="icon">📁</div>
+      <h3>Мои проекты</h3>
+      <p>Управление сохранёнными проектами в личном кабинете.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🤖</div>
+      <h3>AI-система</h3>
+      <p>ArchiAI Assistant подключён к Supabase.</p>
+    </div>
+  </div>
+</div>
 <section>
 <div class="section-head"><div class="eyebrow">Inspiration</div><h2>Пространство для вдохновения</h2></div>
 <div class="gallery">
@@ -332,16 +355,43 @@ finally{button.disabled=false;}
 
 /* SCREEN */
 async function updateScreen(session){
-currentUser=session?session.user:null;
-if(currentUser){
-$('authForms').style.display='none';
-$('dashboard').style.display='block';
-$('userEmail').textContent=currentUser.email||'';
-await loadProjects(currentUser.id);
+  currentUser = session ? session.user : null;
+
+  if(currentUser){
+    $('authForms').style.display='none';
+    $('dashboard').style.display='block';
+    $('userEmail').textContent = currentUser.email || '';
+
+    await loadProjects(currentUser.id);
+
+    const {data: roleData, error: roleError} = await supabase
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', currentUser.id)
+      .maybeSingle();
+
+    const adminPanel = $('adminPanel');
+
+    if(roleError){
+      console.error('Ошибка проверки роли:', roleError);
+      if(adminPanel) adminPanel.style.display='none';
+      return;
+    }
+
+    if(roleData && roleData.role === 'admin'){
+  if(adminPanel) adminPanel.style.display='block';
+  $('adminEmail').textContent = currentUser.email || '';
 }else{
-$('authForms').style.display='block';
-$('dashboard').style.display='none';
-}
+      if(adminPanel) adminPanel.style.display='none';
+    }
+
+  }else{
+    $('authForms').style.display='block';
+    $('dashboard').style.display='none';
+
+    const adminPanel = $('adminPanel');
+    if(adminPanel) adminPanel.style.display='none';
+  }
 }
 $('logoutBtn').addEventListener('click',async()=>{
 const {error}=await supabase.auth.signOut();
