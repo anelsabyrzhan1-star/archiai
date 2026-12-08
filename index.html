@@ -175,6 +175,12 @@ footer{padding:24px 6%}
   <div class="eyebrow">ADMINISTRATION</div>
   <h2 style="font-size:30px;margin:10px 0">Панель администратора</h2>
   <p class="section-text">Управление платформой ArchiAI</p>
+  <div style="margin-top:20px">
+  <button class="btn" id="loadUsersBtn" type="button">
+    Просмотреть пользователей
+  </button>
+  <div id="usersResult" style="margin-top:20px"></div>
+</div>
 
   <div class="cards" style="margin-top:20px">
     <div class="card">
@@ -316,6 +322,61 @@ $('message').textContent='Вход выполнен!';
 finally{button.disabled=false;}
 });
 
+/* ADMIN: LOAD USERS */
+$('loadUsersBtn').addEventListener('click', async () => {
+  const button = $('loadUsersBtn');
+  const output = $('usersResult');
+
+  button.disabled = true;
+  button.textContent = 'Загрузка...';
+  output.textContent = 'Загружаем пользователей...';
+
+  try {
+    const { data: { session } } = await supabase.auth.getSession();
+
+    if (!session) throw new Error('Войдите в аккаунт.');
+
+    const { data, error } = await supabase.functions.invoke(
+      'archiai-admin-users'
+    );
+
+    if (error) throw error;
+    if (data.error) throw new Error(data.error);
+
+    output.innerHTML = '';
+
+    const heading = document.createElement('h3');
+    heading.textContent = 'Пользователи: ' + data.total;
+    output.appendChild(heading);
+
+    data.users.forEach(user => {
+      const card = document.createElement('div');
+      card.style.cssText =
+        'padding:14px;margin-top:10px;border:1px solid var(--line);border-radius:5px;background:#fff';
+
+      const email = document.createElement('strong');
+      email.textContent = user.email;
+
+      const date = document.createElement('p');
+      date.textContent = 'Регистрация: ' +
+        (user.created_at ? new Date(user.created_at).toLocaleDateString('ru-RU') : 'Неизвестно');
+
+      const status = document.createElement('p');
+      status.textContent = user.confirmed ? 'Почта подтверждена' : 'Почта не подтверждена';
+
+      card.append(email, date, status);
+      output.appendChild(card);
+    });
+
+    if (!data.users.length) output.textContent = 'Пользователей пока нет.';
+
+  } catch (error) {
+    output.textContent = 'Ошибка: ' + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Просмотреть пользователей';
+  }
+});
 /* PROJECTS */
 async function loadProjects(userId){
 const list=$('projectsList');
