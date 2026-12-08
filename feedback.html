@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Обратная связь | ArchiAI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5f0;color:#302d28;font-family:'DM Sans',sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;background:white;border-bottom:1px solid #eee8dc}
+.logo{font:700 25px 'Playfair Display',serif;color:#92784f;text-decoration:none}
+.back{color:#554b3d;text-decoration:none;font-size:14px}
+main{max-width:650px;margin:55px auto;padding:0 18px}
+h1{font:600 36px 'Playfair Display',serif;margin-bottom:8px}
+.subtitle{color:#81796e;margin-bottom:30px}
+.card{background:white;border:1px solid #eee8dc;border-radius:18px;padding:28px;box-shadow:0 8px 30px #342b1608}
+label{display:block;font-size:13px;color:#81796e;margin:20px 0 8px}
+select,textarea{width:100%;padding:14px;border:1px solid #e8e1d6;border-radius:10px;background:#faf9f6;color:#302d28;font:14px 'DM Sans',sans-serif}
+textarea{min-height:150px;resize:vertical}
+button{margin-top:20px;padding:14px 22px;background:#92784f;color:white;border:0;border-radius:10px;font:600 14px 'DM Sans',sans-serif;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.status{font-size:14px;margin-top:16px;color:#81796e}
+footer{text-align:center;color:#9a9185;font-size:12px;margin:30px}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">ArchiAI</a>
+<a class="back" href="index.html">← На главную</a>
+</header>
+<main>
+<h1>Обратная связь</h1>
+<p class="subtitle">Помогите нам сделать ArchiAI ещё лучше.</p>
+<section class="card">
+<form id="feedbackForm">
+<label for="category">Тип сообщения</label>
+<select id="category" required>
+<option value="suggestion">💡 Предложение по улучшению</option>
+<option value="bug">🐞 Сообщить об ошибке</option>
+<option value="review">⭐ Отзыв о работе ArchiAI</option>
+</select>
+
+<label for="message">Ваше сообщение</label>
+<textarea id="message" minlength="5" maxlength="2000" placeholder="Напишите ваше мнение или предложение..." required></textarea>
+
+<button id="sendBtn" type="submit">Отправить сообщение</button>
+<p class="status" id="status" aria-live="polite"></p>
+</form>
+</section>
+</main>
+<footer>ArchiAI · Architecture Intelligence</footer>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const supabase = createClient(
+  'https://qbaxgvrblxykctqxhtlm.supabase.co',
+  'sb_publishable_s9DJGqqh1_vNJBCD_e5Mtg_OepsrdRA'
+);
+
+const form = document.getElementById('feedbackForm');
+const button = document.getElementById('sendBtn');
+const status = document.getElementById('status');
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  button.disabled = true;
+  status.textContent = 'Отправляем сообщение...';
+
+  try {
+    const { data: userData, error: userError } = await supabase.auth.getUser();
+
+    if (userError || !userData.user) {
+      status.textContent = 'Сначала войдите в свой аккаунт.';
+      return;
+    }
+
+    const { error } = await supabase
+      .from('feedback_messages')
+      .insert({
+        user_id: userData.user.id,
+        category: document.getElementById('category').value,
+        message: document.getElementById('message').value.trim()
+      });
+
+    if (error) throw error;
+
+    status.textContent = 'Спасибо! Ваше сообщение успешно отправлено ❤️';
+    form.reset();
+  } catch (error) {
+    console.error(error);
+    status.textContent = 'Не удалось отправить сообщение. Попробуйте ещё раз.';
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
