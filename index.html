@@ -7,11 +7,7 @@
 <title>ArchiAI | Architecture Intelligence</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
- --bg:#f7f6f2;--white:#fff;--gold:#b69a69;
- --dark:#292b28;--muted:#77766f;--line:#e9e4da;
- --soft:#eee9df;--green:#637b66;--red:#a65d50;
-}
+:root{--bg:#f7f6f2;--white:#fff;--gold:#b69a69;--dark:#292b28;--muted:#77766f;--line:#e9e4da;--soft:#eee9df;--green:#637b66;--red:#a65d50}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--dark);font-family:'DM Sans',sans-serif;line-height:1.6}
@@ -48,10 +44,7 @@ section{padding:65px 8%}
 .tool-area h3{font-size:27px;margin:8px 0}
 .field{margin:14px 0}
 .field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
-.field input,.field textarea,.field select{
- width:100%;padding:13px;border:1px solid var(--line);border-radius:4px;
- background:white;color:var(--dark);outline:none;
-}
+.field input,.field textarea,.field select{width:100%;padding:13px;border:1px solid var(--line);border-radius:4px;background:white;color:var(--dark);outline:none}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}
 .field textarea{resize:vertical;min-height:115px}
 .result{background:#f8f6f1;border-left:3px solid var(--gold);padding:18px;margin-top:18px;white-space:pre-wrap;overflow-wrap:anywhere;display:none;font-size:14px}
@@ -81,207 +74,122 @@ footer{padding:28px 8%;display:flex;justify-content:space-between;gap:15px;flex-
 .notice{font-size:12px;color:var(--muted);margin-top:12px}
 .hidden{display:none!important}
 @media(max-width:800px){
- header{padding:15px 5%;flex-wrap:wrap}
- nav{gap:12px}
- nav a{font-size:12px}
- .hero{grid-template-columns:1fr;padding:50px 6%;gap:25px}
- .hero img{height:270px}
- section{padding:48px 6%}
- .cards{grid-template-columns:1fr}
- .gallery{grid-template-columns:1fr}
- .gallery img{height:230px}
- .section-head h2{font-size:31px}
- .projects-list{grid-template-columns:1fr}
- .auth-wrap{padding:22px}
- footer{padding:24px 6%}
+header{padding:15px 5%;flex-wrap:wrap}
+nav{gap:12px}
+nav a{font-size:12px}
+.hero{grid-template-columns:1fr;padding:50px 6%;gap:25px}
+.hero img{height:270px}
+section{padding:48px 6%}
+.cards{grid-template-columns:1fr}
+.gallery{grid-template-columns:1fr}
+.gallery img{height:230px}
+.section-head h2{font-size:31px}
+.projects-list{grid-template-columns:1fr}
+.auth-wrap{padding:22px}
+footer{padding:24px 6%}
 }
 </style>
 </head>
 <body>
-
 <header>
- <div class="logo">Archi<span>AI</span></div>
- <nav>
-  <a href="#about">О проекте</a>
-  <a href="#features">Возможности</a>
-  <a href="#workspace">AI Studio</a>
-  <a href="#account">Аккаунт</a>
- </nav>
+<div class="logo">Archi<span>AI</span></div>
+<nav>
+<a href="#about">О проекте</a><a href="#features">Возможности</a><a href="#workspace">AI Studio</a><a href="#account">Аккаунт</a>
+</nav>
 </header>
-
 <main>
-
 <section class="hero">
- <div>
-  <div class="eyebrow">Architecture meets artificial intelligence</div>
-  <h1>Создавай пространство <span>будущего</span></h1>
-  <p>ArchiAI объединяет архитектуру, современные технологии и искусственный интеллект. От первой идеи до концепции архитектурного проекта.</p>
-  <a href="#workspace" class="btn" style="margin-top:25px">Начать работу</a>
- </div>
- <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000" alt="Современный интерьер">
+<div>
+<div class="eyebrow">Architecture meets artificial intelligence</div>
+<h1>Создавай пространство <span>будущего</span></h1>
+<p>ArchiAI объединяет архитектуру, современные технологии и искусственный интеллект. От первой идеи до концепции архитектурного проекта.</p>
+<a href="#workspace" class="btn" style="margin-top:25px">Начать работу</a>
+</div>
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000" alt="Современный интерьер">
 </section>
-
 <section id="about">
- <div class="section-head">
-  <div class="eyebrow">About ArchiAI</div>
-  <h2>Новая эра архитектурного дизайна</h2>
-  <p class="section-text">Платформа для студентов архитектурных специальностей и профессиональных архитекторов. Помогает анализировать идеи, разрабатывать концепции и организовывать проектную работу.</p>
- </div>
+<div class="section-head">
+<div class="eyebrow">About ArchiAI</div>
+<h2>Новая эра архитектурного дизайна</h2>
+<p class="section-text">Платформа для студентов архитектурных специальностей и профессиональных архитекторов. Помогает анализировать идеи, разрабатывать концепции и организовывать проектную работу.</p>
+</div>
 </section>
-
 <section id="features">
- <div class="section-head">
-  <div class="eyebrow">Our capabilities</div>
-  <h2>Возможности платформы</h2>
- </div>
- <div class="cards">
-  <div class="card"><div class="icon">📐</div><small>01 / PLANNING</small><h3>Планирование</h3><p>Разработка функциональных концепций и состава помещений.</p></div>
-  <div class="card"><div class="icon">🏛️</div><small>02 / AI DESIGN</small><h3>AI-дизайн</h3><p>Архитектурные идеи, стили и материалы.</p></div>
-  <div class="card"><div class="icon">🖼️</div><small>03 / VISUALIZATION</small><h3>Визуализация</h3><p>Подготовка описаний для создания архитектурных изображений.</p></div>
-  <div class="card"><div class="icon">📋</div><small>04 / ANALYSIS</small><h3>Анализ проекта</h3><p>Проверка проектных решений по заданным требованиям.</p></div>
-  <div class="card"><div class="icon">🤖</div><small>05 / AI ASSISTANT</small><h3>AI-помощник</h3><p>Ответы на вопросы по архитектуре и проектированию.</p></div>
-  <div class="card"><div class="icon">📁</div><small>06 / PROJECTS</small><h3>Мои проекты</h3><p>Хранение описаний и результатов работы.</p></div>
- </div>
+<div class="section-head"><div class="eyebrow">Our capabilities</div><h2>Возможности платформы</h2></div>
+<div class="cards">
+<div class="card"><div class="icon">📐</div><small>01 / PLANNING</small><h3>Планирование</h3><p>Разработка функциональных концепций и состава помещений.</p></div>
+<div class="card"><div class="icon">🏛️</div><small>02 / AI DESIGN</small><h3>AI-дизайн</h3><p>Архитектурные идеи, стили и материалы.</p></div>
+<div class="card"><div class="icon">🖼️</div><small>03 / VISUALIZATION</small><h3>Визуализация</h3><p>Подготовка описаний для создания архитектурных изображений.</p></div>
+<div class="card"><div class="icon">📋</div><small>04 / ANALYSIS</small><h3>Анализ проекта</h3><p>Проверка проектных решений по заданным требованиям.</p></div>
+<div class="card"><div class="icon">🤖</div><small>05 / AI ASSISTANT</small><h3>AI-помощник</h3><p>Ответы на вопросы по архитектуре и проектированию.</p></div>
+<div class="card"><div class="icon">📁</div><small>06 / PROJECTS</small><h3>Мои проекты</h3><p>Хранение описаний и результатов работы.</p></div>
+</div>
 </section>
-
 <section class="workspace" id="workspace">
- <div class="section-head">
-  <div class="eyebrow">AI Architecture Studio</div>
-  <h2>Твоя архитектурная студия</h2>
-  <p class="section-text">Выбери инструмент, опиши задачу и отправь запрос AI-помощнику.</p>
- </div>
-
- <div class="cards">
-  <div class="card">
-   <small>01 / FLOOR PLANS</small><h3>Планировщик</h3>
-   <p>Состав помещений и концепция планировки здания.</p>
-   <button class="btn tool-button" data-tool="plans">Открыть</button>
-  </div>
-  <div class="card">
-   <small>02 / VISUALIZATION</small><h3>Визуализация</h3>
-   <p>Подготовка подробного промпта для архитектурного рендера.</p>
-   <button class="btn tool-button" data-tool="visual">Открыть</button>
-  </div>
-  <div class="card">
-   <small>03 / INTERIOR</small><h3>Дизайн интерьера</h3>
-   <p>Подбор стилистики, материалов и цветовой концепции.</p>
-   <button class="btn tool-button" data-tool="interior">Открыть</button>
-  </div>
-  <div class="card">
-   <small>04 / AI ASSISTANT</small><h3>AI-помощник</h3>
-   <p>Ответы на вопросы по архитектуре и проектированию.</p>
-   <button class="btn tool-button" data-tool="assistant">Открыть</button>
-  </div>
-  <div class="card">
-   <small>05 / PROJECT ANALYSIS</small><h3>Анализ проекта</h3>
-   <p>Сопоставление проектных параметров с указанными требованиями.</p>
-   <button class="btn tool-button" data-tool="checker">Открыть</button>
-  </div>
- </div>
-
- <div id="toolArea" class="tool-area">
-  <div class="eyebrow">ArchiAI tool</div>
-  <h3 id="toolTitle">AI-помощник</h3>
-  <p id="toolDescription" class="section-text"></p>
-  <div class="field">
-   <label for="toolPrompt">Опиши свою задачу</label>
-   <textarea id="toolPrompt" placeholder="Например: разработай концепцию выставочного павильона площадью 300 м²..."></textarea>
-  </div>
-  <button class="btn" id="sendToolBtn" type="button">Отправить запрос</button>
-  <button class="btn secondary" id="clearToolBtn" type="button">Очистить</button>
-  <div id="toolResult" class="result" aria-live="polite"></div>
-  <p class="notice">Ответ AI является концептуальной рекомендацией. Проверяйте технические решения и нормативные требования по официальным документам.</p>
- </div>
+<div class="section-head">
+<div class="eyebrow">AI Architecture Studio</div><h2>Твоя архитектурная студия</h2>
+<p class="section-text">Выбери инструмент, опиши задачу и отправь запрос AI-помощнику.</p>
+</div>
+<div class="cards">
+<div class="card"><small>01 / FLOOR PLANS</small><h3>Планировщик</h3><p>Состав помещений и концепция планировки здания.</p><button class="btn tool-button" data-tool="plans">Открыть</button></div>
+<div class="card"><small>02 / VISUALIZATION</small><h3>Визуализация</h3><p>Подготовка подробного промпта для архитектурного рендера.</p><button class="btn tool-button" data-tool="visual">Открыть</button></div>
+<div class="card"><small>03 / INTERIOR</small><h3>Дизайн интерьера</h3><p>Подбор стилистики, материалов и цветовой концепции.</p><button class="btn tool-button" data-tool="interior">Открыть</button></div>
+<div class="card"><small>04 / AI ASSISTANT</small><h3>AI-помощник</h3><p>Ответы на вопросы по архитектуре и проектированию.</p><button class="btn tool-button" data-tool="assistant">Открыть</button></div>
+<div class="card"><small>05 / PROJECT ANALYSIS</small><h3>Анализ проекта</h3><p>Сопоставление проектных параметров с указанными требованиями.</p><button class="btn tool-button" data-tool="checker">Открыть</button></div>
+</div>
+<div id="toolArea" class="tool-area">
+<div class="eyebrow">ArchiAI tool</div><h3 id="toolTitle">AI-помощник</h3><p id="toolDescription" class="section-text"></p>
+<div class="field"><label for="toolPrompt">Опиши свою задачу</label><textarea id="toolPrompt" placeholder="Например: разработай концепцию выставочного павильона площадью 300 м²..."></textarea></div>
+<button class="btn" id="sendToolBtn" type="button">Отправить запрос</button>
+<button class="btn secondary" id="clearToolBtn" type="button">Очистить</button>
+<div id="toolResult" class="result" aria-live="polite"></div>
+<p class="notice">Ответ AI является концептуальной рекомендацией. Проверяйте технические решения и нормативные требования по официальным документам.</p>
+</div>
 </section>
-
 <section id="account" class="auth-section">
- <div class="auth-wrap">
-  <div id="authForms">
-   <div class="eyebrow">Your ArchiAI account</div>
-   <h2 id="formTitle">Добро пожаловать</h2>
-   <div class="tabs">
-    <button id="loginTab" class="active" type="button">Войти</button>
-    <button id="signupTab" type="button">Регистрация</button>
-   </div>
-   <form id="authForm">
-    <div class="field">
-     <label for="email">Электронная почта</label>
-     <input id="email" type="email" placeholder="name@example.com" required>
-    </div>
-    <div class="field">
-     <label for="password">Пароль</label>
-     <input id="password" type="password" placeholder="Минимум 8 символов" minlength="8" required>
-    </div>
-    <button class="btn" id="submitBtn" type="submit">Войти</button>
-   </form>
-   <div id="message" class="message" role="status"></div>
-  </div>
-
-  <div id="dashboard">
-   <div class="dashboard-head">
-    <div>
-     <div class="eyebrow">Personal workspace</div>
-     <h2>Мой кабинет</h2>
-     <p id="userEmail" class="section-text"></p>
-    </div>
-    <button class="btn secondary" id="logoutBtn" type="button">Выйти</button>
-   </div>
-   <div class="project-form">
-    <h3>Новый архитектурный проект</h3>
-    <div class="field">
-     <label for="projectTitle">Название проекта</label>
-     <input id="projectTitle" type="text" placeholder="Например: Выставочный павильон">
-    </div>
-    <div class="field">
-     <label for="projectDescription">Описание проекта</label>
-     <textarea id="projectDescription" placeholder="Опиши идею, назначение и особенности проекта..."></textarea>
-    </div>
-    <button class="btn" id="saveProjectBtn" type="button">Сохранить проект</button>
-    <p id="projectMessage" class="message"></p>
-   </div>
-   <h3 style="margin:20px 0">Сохранённые проекты</h3>
-   <div id="projectsList" class="projects-list">
-    <p class="empty">Загрузка проектов...</p>
-   </div>
-  </div>
- </div>
+<div class="auth-wrap">
+<div id="authForms">
+<div class="eyebrow">Your ArchiAI account</div><h2 id="formTitle">Добро пожаловать</h2>
+<div class="tabs"><button id="loginTab" class="active" type="button">Войти</button><button id="signupTab" type="button">Регистрация</button></div>
+<form id="authForm">
+<div class="field"><label for="email">Электронная почта</label><input id="email" type="email" placeholder="name@example.com" required></div>
+<div class="field"><label for="password">Пароль</label><input id="password" type="password" placeholder="Минимум 8 символов" minlength="8" required></div>
+<button class="btn" id="submitBtn" type="submit">Войти</button>
+</form>
+<div id="message" class="message" role="status"></div>
+</div>
+<div id="dashboard">
+<div class="dashboard-head"><div><div class="eyebrow">Personal workspace</div><h2>Мой кабинет</h2><p id="userEmail" class="section-text"></p></div><button class="btn secondary" id="logoutBtn" type="button">Выйти</button></div>
+<div class="project-form">
+<h3>Новый архитектурный проект</h3>
+<div class="field"><label for="projectTitle">Название проекта</label><input id="projectTitle" type="text" placeholder="Например: Выставочный павильон"></div>
+<div class="field"><label for="projectDescription">Описание проекта</label><textarea id="projectDescription" placeholder="Опиши идею, назначение и особенности проекта..."></textarea></div>
+<button class="btn" id="saveProjectBtn" type="button">Сохранить проект</button><p id="projectMessage" class="message"></p>
+</div>
+<h3 style="margin:20px 0">Сохранённые проекты</h3>
+<div id="projectsList" class="projects-list"><p class="empty">Загрузка проектов...</p></div>
+</div>
+</div>
 </section>
-
 <section>
- <div class="section-head">
-  <div class="eyebrow">Inspiration</div>
-  <h2>Пространство для вдохновения</h2>
- </div>
- <div class="gallery">
-  <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900" alt="Современный интерьер">
-  <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=900" alt="Архитектура">
- </div>
+<div class="section-head"><div class="eyebrow">Inspiration</div><h2>Пространство для вдохновения</h2></div>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900" alt="Современный интерьер">
+<img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=900" alt="Архитектура">
+</div>
 </section>
-
-<section class="cta">
- <div class="eyebrow">Your ideas matter</div>
- <h2>Создай своё пространство</h2>
- <p>Открой новые возможности архитектуры вместе с ArchiAI.</p>
- <a href="#account" class="btn" style="margin-top:18px">Присоединиться</a>
-</section>
-
+<section class="cta"><div class="eyebrow">Your ideas matter</div><h2>Создай своё пространство</h2><p>Открой новые возможности архитектуры вместе с ArchiAI.</p><a href="#account" class="btn" style="margin-top:18px">Присоединиться</a></section>
 </main>
-
-<footer>
- <div class="logo">Archi<span>AI</span></div>
- <div>Architecture · Technology · Innovation</div>
- <div>© 2026 ArchiAI</div>
-</footer>
+<footer><div class="logo">Archi<span>AI</span></div><div>Architecture · Technology · Innovation</div><div>© 2026 ArchiAI</div></footer>
 
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-/* SUPABASE SETTINGS */
-const SUPABASE_URL = 'https://rsnahneahecvbfoquzsu.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_g8KGZBzJLUW457YgN8sAzQ_wGmFPRJx';
+/* НОВЫЙ SUPABASE PROJECT */
+const SUPABASE_URL = 'https://qbaxgvrblxykctqxhtlm.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_s9DJGqqh1_vNJBCD_e5Mtg_OepsrdRA';
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-
 const $ = id => document.getElementById(id);
 
 let mode = 'login';
@@ -289,250 +197,152 @@ let currentTool = 'assistant';
 let currentUser = null;
 
 const toolSettings = {
- plans: {
-  title:'AI-планировщик',
-  description:'Укажи тип здания, площадь, этажность, размеры и необходимые помещения. AI подготовит концепцию функционального зонирования.',
-  instruction:'Ты архитектурный помощник. Разработай концепцию планировки по запросу пользователя. Укажи функциональные зоны, помещения, логические связи, ориентировочные площади и важные вопросы для уточнения. Не выдавай концепцию за готовый рабочий чертёж.'
- },
- visual: {
-  title:'Архитектурная визуализация',
-  description:'Опиши объект. AI подготовит подробный текстовый запрос для генератора изображений.',
-  instruction:'Ты специалист по архитектурной визуализации. На основе описания создай подробный промпт для генерации архитектурного изображения. Укажи архитектурный стиль, форму, материалы, освещение, окружение, ракурс камеры и качество рендера. В конце выведи отдельный готовый промпт.'
- },
- interior: {
-  title:'AI-дизайн интерьера',
-  description:'Опиши помещение, его размеры, назначение, стиль и предпочтительные материалы.',
-  instruction:'Ты профессиональный консультант по интерьерному дизайну. Предложи концепцию интерьера: стиль, палитру, отделочные материалы, мебель, освещение, эргономику и атмосферу. Объясни решения.'
- },
- assistant: {
-  title:'Архитектурный AI-помощник',
-  description:'Задавай вопросы по архитектуре, проектированию, композиции, материалам, чертежам и презентации проектов.',
-  instruction:'Ты ArchiAI, специализированный AI-помощник для студентов архитектуры и профессиональных архитекторов. Отвечай понятно, структурированно и профессионально. Помогай с архитектурной концепцией, проектированием, композициями, материалами, чертежами и презентациями. Если данных недостаточно, укажи, что нужно уточнить.'
- },
- checker: {
-  title:'Анализ архитектурного проекта',
-  description:'Введи параметры проекта и требования, с которыми нужно их сравнить.',
-  instruction:'Ты помощник по предварительному анализу архитектурных проектов. Сравни введённые параметры проекта с требованиями, которые предоставил пользователь. Составь таблицу: параметр, заданное требование, имеющееся значение, результат сравнения, замечание. Отдельно укажи отсутствующие данные. Не выдумывай строительные нормы и номера СНиП/СП. Если официальные нормативные документы не приложены, прямо сообщи, что проверка не является нормативным заключением.'
- }
+plans:{title:'AI-планировщик',description:'Укажи тип здания, площадь, этажность, размеры и необходимые помещения. AI подготовит концепцию функционального зонирования.',instruction:'Ты архитектурный помощник. Разработай концепцию планировки по запросу пользователя. Укажи функциональные зоны, помещения, логические связи, ориентировочные площади и важные вопросы для уточнения. Не выдавай концепцию за готовый рабочий чертёж.'},
+visual:{title:'Архитектурная визуализация',description:'Опиши объект. AI подготовит подробный текстовый запрос для генератора изображений.',instruction:'Ты специалист по архитектурной визуализации. На основе описания создай подробный промпт для генерации архитектурного изображения. Укажи архитектурный стиль, форму, материалы, освещение, окружение, ракурс камеры и качество рендера. В конце выведи отдельный готовый промпт.'},
+interior:{title:'AI-дизайн интерьера',description:'Опиши помещение, его размеры, назначение, стиль и предпочтительные материалы.',instruction:'Ты профессиональный консультант по интерьерному дизайну. Предложи концепцию интерьера: стиль, палитру, отделочные материалы, мебель, освещение, эргономику и атмосферу. Объясни решения.'},
+assistant:{title:'Архитектурный AI-помощник',description:'Задавай вопросы по архитектуре, проектированию, композиции, материалам, чертежам и презентации проектов.',instruction:'Ты ArchiAI, специализированный AI-помощник для студентов архитектуры и профессиональных архитекторов. Отвечай понятно, структурированно и профессионально. Помогай с архитектурной концепцией, проектированием, композициями, материалами, чертежами и презентациями. Если данных недостаточно, укажи, что нужно уточнить.'},
+checker:{title:'Анализ архитектурного проекта',description:'Введи параметры проекта и требования, с которыми нужно их сравнить.',instruction:'Ты помощник по предварительному анализу архитектурных проектов. Сравни введённые параметры проекта с требованиями, которые предоставил пользователь. Составь таблицу: параметр, заданное требование, имеющееся значение, результат сравнения, замечание. Отдельно укажи отсутствующие данные. Не выдумывай строительные нормы и номера СНиП/СП. Если официальные нормативные документы не приложены, прямо сообщи, что проверка не является нормативным заключением.'}
 };
 
-const toolButtons = document.querySelectorAll('.tool-button');
-
-toolButtons.forEach(button => {
- button.addEventListener('click', () => {
-  currentTool = button.dataset.tool;
-  const settings = toolSettings[currentTool];
-  $('toolTitle').textContent = settings.title;
-  $('toolDescription').textContent = settings.description;
-  $('toolPrompt').value = '';
-  $('toolResult').style.display = 'none';
-  $('toolArea').style.display = 'block';
-  $('toolArea').scrollIntoView({behavior:'smooth',block:'start'});
- });
+document.querySelectorAll('.tool-button').forEach(button=>{
+button.addEventListener('click',()=>{
+currentTool=button.dataset.tool;
+const settings=toolSettings[currentTool];
+$('toolTitle').textContent=settings.title;
+$('toolDescription').textContent=settings.description;
+$('toolPrompt').value='';
+$('toolResult').style.display='none';
+$('toolArea').style.display='block';
+$('toolArea').scrollIntoView({behavior:'smooth',block:'start'});
+});
 });
 
-$('clearToolBtn').addEventListener('click', () => {
- $('toolPrompt').value = '';
- $('toolResult').textContent = '';
- $('toolResult').style.display = 'none';
+$('clearToolBtn').addEventListener('click',()=>{
+$('toolPrompt').value='';
+$('toolResult').textContent='';
+$('toolResult').style.display='none';
 });
 
-$('sendToolBtn').addEventListener('click', async () => {
- const prompt = $('toolPrompt').value.trim();
- const result = $('toolResult');
- const button = $('sendToolBtn');
-
- if (!prompt) {
-  result.textContent = 'Сначала опиши свою задачу.';
-  result.style.display = 'block';
-  return;
- }
-
- button.disabled = true;
- button.textContent = 'Обрабатываем запрос...';
- result.style.display = 'block';
- result.textContent = 'ArchiAI анализирует запрос. Пожалуйста, подожди...';
-
- try {
-  const {data,error} = await supabase.functions.invoke('archiai-assistant',{
-   body:{
-    prompt:prompt,
-    tool:currentTool,
-    instruction:toolSettings[currentTool].instruction
-   }
-  });
-
-  if (error) throw error;
-  if (!data) throw new Error('Сервер не вернул ответ.');
-  if (data.error) throw new Error(data.error);
-
-  const reply = data.reply || data.answer || data.result;
-  if (!reply) throw new Error('В ответе сервера нет текста.');
-
-  result.textContent = reply;
-
- } catch(error) {
-  console.error(error);
-  result.textContent = 'Не удалось получить ответ AI.\n\n' +
-   (error.message || 'Проверь подключение AI-функции archiai-assistant в Supabase.');
- } finally {
-  button.disabled = false;
-  button.textContent = 'Отправить запрос';
- }
+$('sendToolBtn').addEventListener('click',async()=>{
+const prompt=$('toolPrompt').value.trim();
+const result=$('toolResult');
+const button=$('sendToolBtn');
+if(!prompt){result.textContent='Сначала опиши свою задачу.';result.style.display='block';return;}
+button.disabled=true;
+button.textContent='Обрабатываем запрос...';
+result.style.display='block';
+result.textContent='ArchiAI анализирует запрос. Пожалуйста, подожди...';
+try{
+const {data,error}=await supabase.functions.invoke('archiai-assistant',{
+body:{prompt:prompt,tool:currentTool,instruction:toolSettings[currentTool].instruction}
+});
+if(error)throw error;
+if(!data)throw new Error('Сервер не вернул ответ.');
+if(data.error)throw new Error(data.error);
+const reply=data.reply||data.answer||data.result;
+if(!reply)throw new Error('В ответе сервера нет текста.');
+result.textContent=reply;
+}catch(error){
+console.error(error);
+result.textContent='Не удалось получить ответ AI.\n\n'+(error.message||'Проверь подключение AI-функции archiai-assistant в Supabase.');
+}finally{
+button.disabled=false;
+button.textContent='Отправить запрос';
+}
 });
 
 /* AUTH */
-function setMode(newMode) {
- mode = newMode;
- $('message').textContent = '';
- $('loginTab').classList.toggle('active',mode==='login');
- $('signupTab').classList.toggle('active',mode==='signup');
- $('formTitle').textContent = mode==='login'?'Добро пожаловать':'Создать аккаунт';
- $('submitBtn').textContent = mode==='login'?'Войти':'Зарегистрироваться';
+function setMode(newMode){
+mode=newMode;
+$('message').textContent='';
+$('loginTab').classList.toggle('active',mode==='login');
+$('signupTab').classList.toggle('active',mode==='signup');
+$('formTitle').textContent=mode==='login'?'Добро пожаловать':'Создать аккаунт';
+$('submitBtn').textContent=mode==='login'?'Войти':'Зарегистрироваться';
 }
-
 $('loginTab').addEventListener('click',()=>setMode('login'));
 $('signupTab').addEventListener('click',()=>setMode('signup'));
 
 $('authForm').addEventListener('submit',async event=>{
- event.preventDefault();
-
- const email = $('email').value.trim();
- const password = $('password').value;
- const button = $('submitBtn');
-
- button.disabled = true;
- $('message').textContent = 'Подождите...';
-
- try {
-  if(mode==='signup') {
-   const {data,error} = await supabase.auth.signUp({email,password});
-   if(error) throw error;
-
-   $('message').textContent = data.session
-    ? 'Регистрация успешна!'
-    : 'Проверьте электронную почту и подтвердите регистрацию.';
-  } else {
-   const {error} = await supabase.auth.signInWithPassword({email,password});
-   if(error) throw error;
-   $('message').textContent = 'Вход выполнен!';
-  }
- } catch(error) {
-  $('message').textContent = 'Ошибка: '+error.message;
- } finally {
-  button.disabled = false;
- }
+event.preventDefault();
+const email=$('email').value.trim();
+const password=$('password').value;
+const button=$('submitBtn');
+button.disabled=true;
+$('message').textContent='Подождите...';
+try{
+if(mode==='signup'){
+const {data,error}=await supabase.auth.signUp({email,password});
+if(error)throw error;
+$('message').textContent=data.session?'Регистрация успешна!':'Проверьте электронную почту и подтвердите регистрацию.';
+}else{
+const {error}=await supabase.auth.signInWithPassword({email,password});
+if(error)throw error;
+$('message').textContent='Вход выполнен!';
+}
+}catch(error){$('message').textContent='Ошибка: '+error.message;}
+finally{button.disabled=false;}
 });
 
 /* PROJECTS */
-async function loadProjects(userId) {
- const list = $('projectsList');
- list.innerHTML = '<p class="empty">Загружаем проекты...</p>';
-
- const {data,error} = await supabase
-  .from('projects')
-  .select('*')
-  .eq('user_id',userId)
-  .order('created_at',{ascending:false});
-
- if(error) {
-  list.textContent = 'Ошибка загрузки проектов: '+error.message;
-  return;
- }
-
- list.innerHTML = '';
-
- if(!data || data.length===0) {
-  list.innerHTML = '<p class="empty">Пока нет сохранённых проектов. Создай первый!</p>';
-  return;
- }
-
- data.forEach(project=>{
-  const card = document.createElement('div');
-  card.className = 'project-card';
-
-  const title = document.createElement('h3');
-  title.textContent = project.title || 'Без названия';
-
-  const description = document.createElement('p');
-  description.textContent = project.description || 'Описание отсутствует.';
-
-  const date = document.createElement('p');
-  date.style.marginTop = '10px';
-  date.textContent = project.created_at
-   ? new Date(project.created_at).toLocaleDateString('ru-RU')
-   : '';
-
-  card.append(title,description,date);
-  list.appendChild(card);
- });
+async function loadProjects(userId){
+const list=$('projectsList');
+list.innerHTML='<p class="empty">Загружаем проекты...</p>';
+const {data,error}=await supabase.from('projects').select('*').eq('user_id',userId).order('created_at',{ascending:false});
+if(error){list.textContent='Ошибка загрузки проектов: '+error.message;return;}
+list.innerHTML='';
+if(!data||data.length===0){list.innerHTML='<p class="empty">Пока нет сохранённых проектов. Создай первый!</p>';return;}
+data.forEach(project=>{
+const card=document.createElement('div');card.className='project-card';
+const title=document.createElement('h3');title.textContent=project.title||'Без названия';
+const description=document.createElement('p');description.textContent=project.description||'Описание отсутствует.';
+const date=document.createElement('p');date.style.marginTop='10px';
+date.textContent=project.created_at?new Date(project.created_at).toLocaleDateString('ru-RU'):'';
+card.append(title,description,date);list.appendChild(card);
+});
 }
 
 $('saveProjectBtn').addEventListener('click',async()=>{
- const title = $('projectTitle').value.trim();
- const description = $('projectDescription').value.trim();
- const button = $('saveProjectBtn');
-
- if(!title) {
-  $('projectMessage').textContent = 'Введите название проекта.';
-  return;
- }
-
- if(!currentUser) {
-  $('projectMessage').textContent = 'Войдите в аккаунт.';
-  return;
- }
-
- button.disabled = true;
- $('projectMessage').textContent = 'Сохраняем проект...';
-
- try {
-  const {error} = await supabase.from('projects').insert({
-   user_id:currentUser.id,
-   title:title,
-   description:description
-  });
-
-  if(error) throw error;
-
-  $('projectMessage').textContent = 'Проект успешно сохранён!';
-  $('projectTitle').value = '';
-  $('projectDescription').value = '';
-
-  await loadProjects(currentUser.id);
- } catch(error) {
-  $('projectMessage').textContent = 'Ошибка: '+error.message;
- } finally {
-  button.disabled = false;
- }
+const title=$('projectTitle').value.trim();
+const description=$('projectDescription').value.trim();
+const button=$('saveProjectBtn');
+if(!title){$('projectMessage').textContent='Введите название проекта.';return;}
+if(!currentUser){$('projectMessage').textContent='Войдите в аккаунт.';return;}
+button.disabled=true;
+$('projectMessage').textContent='Сохраняем проект...';
+try{
+const {error}=await supabase.from('projects').insert({user_id:currentUser.id,title:title,description:description});
+if(error)throw error;
+$('projectMessage').textContent='Проект успешно сохранён!';
+$('projectTitle').value='';
+$('projectDescription').value='';
+await loadProjects(currentUser.id);
+}catch(error){$('projectMessage').textContent='Ошибка: '+error.message;}
+finally{button.disabled=false;}
 });
 
 /* SCREEN */
-async function updateScreen(session) {
- currentUser = session ? session.user : null;
-
- if(currentUser) {
-  $('authForms').style.display = 'none';
-  $('dashboard').style.display = 'block';
-  $('userEmail').textContent = currentUser.email || '';
-  await loadProjects(currentUser.id);
- } else {
-  $('authForms').style.display = 'block';
-  $('dashboard').style.display = 'none';
- }
+async function updateScreen(session){
+currentUser=session?session.user:null;
+if(currentUser){
+$('authForms').style.display='none';
+$('dashboard').style.display='block';
+$('userEmail').textContent=currentUser.email||'';
+await loadProjects(currentUser.id);
+}else{
+$('authForms').style.display='block';
+$('dashboard').style.display='none';
 }
-
+}
 $('logoutBtn').addEventListener('click',async()=>{
- const {error} = await supabase.auth.signOut();
- if(error) $('message').textContent = error.message;
+const {error}=await supabase.auth.signOut();
+if(error)$('message').textContent=error.message;
 });
-
 supabase.auth.onAuthStateChange((_event,session)=>{
- updateScreen(session);
+updateScreen(session);
 });
-
-const {data:{session},error:sessionError} = await supabase.auth.getSession();
-if(sessionError) console.error(sessionError);
+const {data:{session},error:sessionError}=await supabase.auth.getSession();
+if(sessionError)console.error(sessionError);
 await updateScreen(session);
 </script>
 </body>
