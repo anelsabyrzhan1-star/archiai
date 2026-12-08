@@ -23,6 +23,7 @@ nav a:hover{color:var(--gold)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn.secondary{background:white;color:var(--dark);border:1px solid var(--line)}
 .btn.secondary:hover{border-color:var(--gold)}
+.telegram-link{color:#3985a8!important;font-weight:700}
 .hero{padding:85px 8%;display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
 .eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:700}
 h1,h2,h3{font-family:'Playfair Display',serif}
@@ -94,7 +95,11 @@ footer{padding:24px 6%}
 <header>
 <div class="logo">Archi<span>AI</span></div>
 <nav>
-<a href="#about">О проекте</a><a href="#features">Возможности</a><a href="#workspace">AI Studio</a><a href="#account">Аккаунт</a>
+<a href="#about">О проекте</a>
+<a href="#features">Возможности</a>
+<a href="#workspace">AI Studio</a>
+<a href="#account">Аккаунт</a>
+<a class="telegram-link" href="https://t.me/ArchiAI_Assistant_bot" target="_blank" rel="noopener noreferrer">✈ Telegram</a>
 </nav>
 </header>
 <main>
@@ -104,6 +109,7 @@ footer{padding:24px 6%}
 <h1>Создавай пространство <span>будущего</span></h1>
 <p>ArchiAI объединяет архитектуру, современные технологии и искусственный интеллект. От первой идеи до концепции архитектурного проекта.</p>
 <a href="#workspace" class="btn" style="margin-top:25px">Начать работу</a>
+<a href="https://t.me/ArchiAI_Assistant_bot" class="btn secondary" target="_blank" rel="noopener noreferrer" style="margin:25px 0 0 10px">✈ Открыть Telegram</a>
 </div>
 <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000" alt="Современный интерьер">
 </section>
@@ -171,34 +177,19 @@ footer{padding:24px 6%}
 </div>
 </div>
 </section>
-<div id="adminPanel" style="display:none;margin-top:30px;background:white;border:1px solid var(--line);padding:25px;border-radius:6px">
-  <div class="eyebrow">ADMINISTRATION</div>
-  <h2 style="font-size:30px;margin:10px 0">Панель администратора</h2>
-  <p class="section-text">Управление платформой ArchiAI</p>
-  <div style="margin-top:20px">
-  <button class="btn" id="loadUsersBtn" type="button">
-    Просмотреть пользователей
-  </button>
-  <div id="usersResult" style="margin-top:20px"></div>
+<div id="adminPanel" style="display:none;margin:30px 8%;background:white;border:1px solid var(--line);padding:25px;border-radius:6px">
+<div class="eyebrow">ADMINISTRATION</div>
+<h2 style="font-size:30px;margin:10px 0">Панель администратора</h2>
+<p class="section-text">Управление платформой ArchiAI</p>
+<div style="margin-top:20px">
+<button class="btn" id="loadUsersBtn" type="button">Просмотреть пользователей</button>
+<div id="usersResult" style="margin-top:20px"></div>
 </div>
-
-  <div class="cards" style="margin-top:20px">
-    <div class="card">
-      <div class="icon">👤</div>
-      <h3>Администратор</h3>
-      <p id="adminEmail"></p>
-    </div>
-    <div class="card">
-      <div class="icon">📁</div>
-      <h3>Мои проекты</h3>
-      <p>Управление сохранёнными проектами в личном кабинете.</p>
-    </div>
-    <div class="card">
-      <div class="icon">🤖</div>
-      <h3>AI-система</h3>
-      <p>ArchiAI Assistant подключён к Supabase.</p>
-    </div>
-  </div>
+<div class="cards" style="margin-top:20px">
+<div class="card"><div class="icon">👤</div><h3>Администратор</h3><p id="adminEmail"></p></div>
+<div class="card"><div class="icon">📁</div><h3>Мои проекты</h3><p>Управление сохранёнными проектами в личном кабинете.</p></div>
+<div class="card"><div class="icon">🤖</div><h3>AI-система</h3><p>ArchiAI Assistant подключён к Supabase.</p></div>
+</div>
 </div>
 <section>
 <div class="section-head"><div class="eyebrow">Inspiration</div><h2>Пространство для вдохновения</h2></div>
@@ -207,14 +198,24 @@ footer{padding:24px 6%}
 <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=900" alt="Архитектура">
 </div>
 </section>
-<section class="cta"><div class="eyebrow">Your ideas matter</div><h2>Создай своё пространство</h2><p>Открой новые возможности архитектуры вместе с ArchiAI.</p><a href="#account" class="btn" style="margin-top:18px">Присоединиться</a></section>
+<section class="cta">
+<div class="eyebrow">Your ideas matter</div>
+<h2>Создай своё пространство</h2>
+<p>Открой новые возможности архитектуры вместе с ArchiAI.</p>
+<a href="#account" class="btn" style="margin-top:18px">Присоединиться</a>
+<a href="https://t.me/ArchiAI_Assistant_bot" class="btn secondary" target="_blank" rel="noopener noreferrer" style="margin-top:18px">✈ Наш Telegram-бот</a>
+</section>
 </main>
-<footer><div class="logo">Archi<span>AI</span></div><div>Architecture · Technology · Innovation</div><div>© 2026 ArchiAI</div></footer>
+<footer>
+<div class="logo">Archi<span>AI</span></div>
+<div>Architecture · Technology · Innovation</div>
+<div><a href="https://t.me/ArchiAI_Assistant_bot" target="_blank" rel="noopener noreferrer" style="color:#3985a8;text-decoration:none">✈ Telegram</a></div>
+<div>© 2026 ArchiAI</div>
+</footer>
 
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-/* НОВЫЙ SUPABASE PROJECT */
 const SUPABASE_URL = 'https://qbaxgvrblxykctqxhtlm.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_s9DJGqqh1_vNJBCD_e5Mtg_OepsrdRA';
 
@@ -272,17 +273,15 @@ const reply=data.reply||data.answer||data.result;
 if(!reply)throw new Error('В ответе сервера нет текста.');
 result.textContent=reply;
 } catch(error) {
-  console.error(error);
-  let details = error.message || 'Неизвестная ошибка';
-
-  if (error.context && typeof error.context.json === 'function') {
-    try {
-      const body = await error.context.json();
-      details = body.error || JSON.stringify(body);
-    } catch(e) {}
-  }
-
-  result.textContent = 'Ошибка AI:\n' + details;
+console.error(error);
+let details=error.message||'Неизвестная ошибка';
+if(error.context&&typeof error.context.json==='function'){
+try{
+const body=await error.context.json();
+details=body.error||JSON.stringify(body);
+}catch(e){}
+}
+result.textContent='Ошибка AI:\n'+details;
 }finally{
 button.disabled=false;
 button.textContent='Отправить запрос';
@@ -312,7 +311,7 @@ try{
 if(mode==='signup'){
 const {data,error}=await supabase.auth.signUp({email,password});
 if(error)throw error;
-$('message').textContent=data.session?'Регистрация успешна!':'Проверьте электронную почту и подтвердите регистрацию.';
+$('message').textContent=data.session?'Регистрация успешна!':'Аккаунт создан. Теперь войдите в систему.';
 }else{
 const {error}=await supabase.auth.signInWithPassword({email,password});
 if(error)throw error;
@@ -323,60 +322,42 @@ finally{button.disabled=false;}
 });
 
 /* ADMIN: LOAD USERS */
-$('loadUsersBtn').addEventListener('click', async () => {
-  const button = $('loadUsersBtn');
-  const output = $('usersResult');
-
-  button.disabled = true;
-  button.textContent = 'Загрузка...';
-  output.textContent = 'Загружаем пользователей...';
-
-  try {
-    const { data: { session } } = await supabase.auth.getSession();
-
-    if (!session) throw new Error('Войдите в аккаунт.');
-
-    const { data, error } = await supabase.functions.invoke(
-      'archiai-admin-users'
-    );
-
-    if (error) throw error;
-    if (data.error) throw new Error(data.error);
-
-    output.innerHTML = '';
-
-    const heading = document.createElement('h3');
-    heading.textContent = 'Пользователи: ' + data.total;
-    output.appendChild(heading);
-
-    data.users.forEach(user => {
-      const card = document.createElement('div');
-      card.style.cssText =
-        'padding:14px;margin-top:10px;border:1px solid var(--line);border-radius:5px;background:#fff';
-
-      const email = document.createElement('strong');
-      email.textContent = user.email;
-
-      const date = document.createElement('p');
-      date.textContent = 'Регистрация: ' +
-        (user.created_at ? new Date(user.created_at).toLocaleDateString('ru-RU') : 'Неизвестно');
-
-      const status = document.createElement('p');
-      status.textContent = user.confirmed ? 'Почта подтверждена' : 'Почта не подтверждена';
-
-      card.append(email, date, status);
-      output.appendChild(card);
-    });
-
-    if (!data.users.length) output.textContent = 'Пользователей пока нет.';
-
-  } catch (error) {
-    output.textContent = 'Ошибка: ' + error.message;
-  } finally {
-    button.disabled = false;
-    button.textContent = 'Просмотреть пользователей';
-  }
+$('loadUsersBtn').addEventListener('click',async()=>{
+const button=$('loadUsersBtn');
+const output=$('usersResult');
+button.disabled=true;
+button.textContent='Загрузка...';
+output.textContent='Загружаем пользователей...';
+try{
+const {data:{session}}=await supabase.auth.getSession();
+if(!session)throw new Error('Войдите в аккаунт.');
+const {data,error}=await supabase.functions.invoke('archiai-admin-users');
+if(error)throw error;
+if(data.error)throw new Error(data.error);
+output.innerHTML='';
+const heading=document.createElement('h3');
+heading.textContent='Пользователи: '+data.total;
+output.appendChild(heading);
+data.users.forEach(user=>{
+const card=document.createElement('div');
+card.style.cssText='padding:14px;margin-top:10px;border:1px solid var(--line);border-radius:5px;background:#fff';
+const email=document.createElement('strong');
+email.textContent=user.email;
+const date=document.createElement('p');
+date.textContent='Регистрация: '+(user.created_at?new Date(user.created_at).toLocaleDateString('ru-RU'):'Неизвестно');
+const status=document.createElement('p');
+status.textContent=user.confirmed?'Почта подтверждена':'Почта не подтверждена';
+card.append(email,date,status);
+output.appendChild(card);
 });
+if(!data.users.length)output.textContent='Пользователей пока нет.';
+}catch(error){output.textContent='Ошибка: '+error.message;}
+finally{
+button.disabled=false;
+button.textContent='Просмотреть пользователей';
+}
+});
+
 /* PROJECTS */
 async function loadProjects(userId){
 const list=$('projectsList');
@@ -416,43 +397,31 @@ finally{button.disabled=false;}
 
 /* SCREEN */
 async function updateScreen(session){
-  currentUser = session ? session.user : null;
-
-  if(currentUser){
-    $('authForms').style.display='none';
-    $('dashboard').style.display='block';
-    $('userEmail').textContent = currentUser.email || '';
-
-    await loadProjects(currentUser.id);
-
-    const {data: roleData, error: roleError} = await supabase
-      .from('user_roles')
-      .select('role')
-      .eq('user_id', currentUser.id)
-      .maybeSingle();
-
-    const adminPanel = $('adminPanel');
-
-    if(roleError){
-      console.error('Ошибка проверки роли:', roleError);
-      if(adminPanel) adminPanel.style.display='none';
-      return;
-    }
-
-    if(roleData && roleData.role === 'admin'){
-  if(adminPanel) adminPanel.style.display='block';
-  $('adminEmail').textContent = currentUser.email || '';
+currentUser=session?session.user:null;
+if(currentUser){
+$('authForms').style.display='none';
+$('dashboard').style.display='block';
+$('userEmail').textContent=currentUser.email||'';
+await loadProjects(currentUser.id);
+const {data:roleData,error:roleError}=await supabase.from('user_roles').select('role').eq('user_id',currentUser.id).maybeSingle();
+const adminPanel=$('adminPanel');
+if(roleError){
+console.error('Ошибка проверки роли:',roleError);
+if(adminPanel)adminPanel.style.display='none';
+return;
+}
+if(roleData&&roleData.role==='admin'){
+if(adminPanel)adminPanel.style.display='block';
+$('adminEmail').textContent=currentUser.email||'';
 }else{
-      if(adminPanel) adminPanel.style.display='none';
-    }
-
-  }else{
-    $('authForms').style.display='block';
-    $('dashboard').style.display='none';
-
-    const adminPanel = $('adminPanel');
-    if(adminPanel) adminPanel.style.display='none';
-  }
+if(adminPanel)adminPanel.style.display='none';
+}
+}else{
+$('authForms').style.display='block';
+$('dashboard').style.display='none';
+const adminPanel=$('adminPanel');
+if(adminPanel)adminPanel.style.display='none';
+}
 }
 $('logoutBtn').addEventListener('click',async()=>{
 const {error}=await supabase.auth.signOut();
