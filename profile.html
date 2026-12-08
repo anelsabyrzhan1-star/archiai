@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мой профиль | ArchiAI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5f0;color:#302d28;font-family:'DM Sans',sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;background:#fff;border-bottom:1px solid #eee8dc}
+.logo{font-family:'Playfair Display',serif;font-size:25px;color:#92784f;text-decoration:none}
+header a.back{color:#554b3d;text-decoration:none;font-size:14px}
+main{max-width:650px;margin:55px auto;padding:0 18px}
+h1{font-family:'Playfair Display',serif;font-size:36px;font-weight:600;margin-bottom:8px}
+.subtitle{color:#81796e;margin-bottom:30px}
+.card{background:#fff;border:1px solid #eee8dc;border-radius:18px;padding:28px;box-shadow:0 8px 30px #342b1608}
+.avatar{width:76px;height:76px;border-radius:50%;background:#eee6d8;color:#92784f;display:grid;place-items:center;font-size:30px;margin-bottom:18px}
+.field{margin-top:22px}
+.field label{display:block;color:#887e70;font-size:13px;margin-bottom:8px}
+.value{background:#f8f6f1;border-radius:10px;padding:14px;color:#38332c;overflow-wrap:anywhere}
+button{border:0;border-radius:10px;padding:13px 20px;font:600 14px 'DM Sans';cursor:pointer}
+.logout{background:#eee6d8;color:#705b3c;margin-top:26px}
+.status{color:#81796e;font-size:14px;margin-top:18px}
+footer{text-align:center;color:#9a9185;font-size:12px;margin:30px}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">ArchiAI</a>
+<a class="back" href="index.html">← На главную</a>
+</header>
+
+<main>
+<h1>Мой профиль</h1>
+<p class="subtitle">Личная информация вашего аккаунта</p>
+
+<section class="card">
+<div class="avatar">👤</div>
+<h2 id="profileName">Загрузка...</h2>
+
+<div class="field">
+<label>Имя пользователя</label>
+<div class="value" id="name">Загрузка...</div>
+</div>
+
+<div class="field">
+<label>Электронная почта</label>
+<div class="value" id="email">Загрузка...</div>
+</div>
+
+<div class="field">
+<label>Дата регистрации</label>
+<div class="value" id="created">Загрузка...</div>
+</div>
+
+<button class="logout" id="logoutBtn">Выйти из аккаунта</button>
+<p class="status" id="status">Загружаем профиль...</p>
+</section>
+</main>
+
+<footer>ArchiAI · Architecture Intelligence</footer>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://qbaxgvrblxykctqxhtlm.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_s9DJGqqh1_vNJBCD_e5Mtg_OepsrdRA';
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const status = document.getElementById('status');
+
+async function loadProfile(){
+  const { data, error } = await supabase.auth.getUser();
+
+  if(error || !data.user){
+    status.textContent = 'Сначала войдите в свой аккаунт.';
+    setTimeout(() => location.href = 'index.html#account', 1800);
+    return;
+  }
+
+  const user = data.user;
+  const name = user.user_metadata?.name ||
+               user.user_metadata?.full_name ||
+               user.email?.split('@')[0] ||
+               'Пользователь';
+
+  document.getElementById('profileName').textContent = name;
+  document.getElementById('name').textContent = name;
+  document.getElementById('email').textContent = user.email || 'Не указан';
+
+  document.getElementById('created').textContent =
+    user.created_at
+      ? new Date(user.created_at).toLocaleDateString('ru-RU')
+      : 'Не указана';
+
+  status.textContent = 'Профиль успешно загружен!';
+}
+
+document.getElementById('logoutBtn').addEventListener('click', async () => {
+  const { error } = await supabase.auth.signOut();
+
+  if(error){
+    status.textContent = 'Не удалось выйти. Попробуйте ещё раз.';
+    return;
+  }
+
+  location.href = 'index.html';
+});
+
+loadProfile();
+</script>
+</body>
+</html>
