@@ -242,9 +242,19 @@ if(data.error)throw new Error(data.error);
 const reply=data.reply||data.answer||data.result;
 if(!reply)throw new Error('В ответе сервера нет текста.');
 result.textContent=reply;
-}catch(error){
-console.error(error);
-result.textContent='Не удалось получить ответ AI.\n\n'+(error.message||'Проверь подключение AI-функции archiai-assistant в Supabase.');
+} catch(error) {
+  console.error(error);
+  let details = error.message || 'Неизвестная ошибка';
+
+  if (error.context && typeof error.context.json === 'function') {
+    try {
+      const body = await error.context.json();
+      details = body.error || JSON.stringify(body);
+    } catch(e) {}
+  }
+
+  result.textContent = 'Ошибка AI:\n' + details;
+}
 }finally{
 button.disabled=false;
 button.textContent='Отправить запрос';
