@@ -1484,7 +1484,7 @@ let currentProfile = null;
 if (
   window.supabase &&
   SUPABASE_URL.startsWith("https://") &&
-  const SUPABASE_KEY = "sb_publishable_s9DJGqqh1_vNJBCD_e5Mtg_OepsrdRA";
+  SUPABASE_KEY.startsWith("sb_publishable_")
 ) {
   db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 }
