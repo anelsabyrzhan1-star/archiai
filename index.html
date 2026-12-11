@@ -1488,6 +1488,9 @@ if (
   db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 }
 
+  console.log("Supabase library:", !!window.supabase);
+console.log("Supabase connected:", !!db);
+
 
 // ======================================
 // 2. ПЕРЕХОДЫ МЕЖДУ СТРАНИЦАМИ
