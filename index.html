@@ -1472,10 +1472,7 @@ textarea.field {
 // ======================================
 
 const SUPABASE_URL = "https://rsnahneahecvbfoquzsu.supabase.co";
-
-// Вставь сюда свой настоящий publishable / anon key из Supabase.
-// Не используй service_role key!
-const SUPABASE_KEY = "ВСТАВЬ_СВОЙ_SUPABASE_PUBLISHABLE_KEY";
+const SUPABASE_KEY = "sb_publishable_yRBMiL-lP9Huw1T1HD0ddg_373UQab0";
 
 let db = null;
 let currentUser = null;
@@ -2254,9 +2251,9 @@ async function loadAdminData() {
 // 17. ЗАПУСК
 // ======================================
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   changeAreaShape();
-  initializeApp();
+  await initializeApp();
 });
 </script>
 </body>
