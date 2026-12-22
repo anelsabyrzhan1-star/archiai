@@ -1713,24 +1713,32 @@ async function logoutUser() {
 
 async function initializeApp() {
   if (!db) {
-    console.warn("Supabase не подключён. Проверьте URL и ключ.");
+    updateAuthUI();
     return;
   }
-
-  const { data, error } = await db.auth.getSession();
-
-  if (!error && data.session) {
-    currentUser = data.session.user;
-    currentProfile = currentUser.user_metadata || {};
-  }
-  updateAuthUI();
 
   db.auth.onAuthStateChange((_event, session) => {
     currentUser = session?.user || null;
     currentProfile = currentUser?.user_metadata || null;
     updateAuthUI();
+
+    if (currentUser) {
+      if (document.getElementById("profile")?.classList.contains("active")) {
+        updateProfile();
+      }
+    }
   });
+
+  const { data, error } = await db.auth.getSession();
+
+  if (!error) {
+    currentUser = data.session?.user || null;
+    currentProfile = currentUser?.user_metadata || null;
+  }
+
+  updateAuthUI();
 }
+  
 
 // ======================================
 // 7. СОХРАНЕНИЕ ПРОЕКТА
