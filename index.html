@@ -1068,10 +1068,41 @@ input:focus, textarea:focus, select:focus {
       </button>
     </div>
 
-    <button class="btn btn-light" onclick="logoutUser()" style="margin-top:25px">Выйти из аккаунта</button>
-    <div id="profileMessage" class="auth-message"></div>
+   
+<button class="btn btn-light" onclick="logoutUser()" style="margin-top:25px">
+  Выйти из аккаунта
+</button>
+
+<div id="profileMessage" class="auth-message"></div>
+
+<!-- TELEGRAM -->
+<div class="profile-extra">
+  <h3>Связь с ArchiAI</h3>
+  <p>Наш Telegram-помощник всегда готов помочь.</p>
+  <a class="btn btn-gold telegram-button"
+     href="https://t.me/ArchiAI_Assistant_bot"
+     target="_blank" rel="noopener">
+    ✈ Открыть Telegram
+  </a>
+</div>
+
+<!-- ОТЗЫВ -->
+<div class="profile-extra">
+  <h3>Оставить отзыв</h3>
+  <p>Расскажите, что вы думаете о платформе ArchiAI.</p>
+  <form id="feedbackForm">
+    <textarea class="field" id="feedbackText"
+      rows="4" maxlength="2000"
+      placeholder="Напишите ваш отзыв..." required></textarea>
+    <button class="btn btn-gold" type="submit">
+      Отправить отзыв
+    </button>
+  </form>
+  <div id="feedbackMessage" class="auth-message"></div>
+</div>
   </div>
 </section>
+
 
 <!-- СТРАНИЦА МОИХ ПРОЕКТОВ -->
 <section class="page" id="projects">
