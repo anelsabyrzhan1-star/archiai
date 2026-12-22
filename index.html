@@ -384,6 +384,90 @@ a {
   .section-heading h2 { font-size: 29px; }
   .footer { flex-direction: column; align-items: flex-start; }
 }
+  /* ARCHIAI: ВОССТАНОВЛЕНИЕ СТИЛЯ */
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #f8f7f3;
+  color: #292923;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+}
+
+button, .btn, a {
+  transition: all .25s ease;
+}
+
+.btn {
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.btn-gold {
+  background: #b8955b;
+  color: #fff;
+}
+
+.btn-gold:hover {
+  background: #92713e;
+  transform: translateY(-2px);
+}
+
+.tool-card, .card {
+  background: #fff;
+  border: 1px solid #e9e5dc;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(55,45,25,.05);
+}
+
+input, textarea, select {
+  border: 1px solid #e9e5dc;
+  border-radius: 11px;
+  background: #fff;
+  padding: 13px;
+  color: #292923;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #b8955b;
+}
+
+@media(max-width:560px) {
+  .hero h1 {
+    font-size: 43px;
+    line-height: 1.12;
+  }
+
+  .hero-description {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .section-heading h2 {
+    font-size: 29px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-actions .btn {
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+
+  .hero-buttons {
+    gap: 10px;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
 </style>
 </head>
 
