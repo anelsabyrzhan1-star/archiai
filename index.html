@@ -2034,42 +2034,272 @@ function displayResult(elementId, title, answer) {
   element.classList.add("visible");
 }
 
+
 function renderPlannerDrawing(data, target) {
-  const names = data.rooms.split(/[\n,;]+/).map(x => x.trim()).filter(Boolean).slice(0, 16);
+  const names = data.rooms
+    .split(/[\n,;]+/)
+    .map(x => x.trim())
+    .filter(Boolean)
+    .slice(0, 12);
+
   if (!names.length) return;
-  const totalArea = Number(data.area) || 100;
-  const cols = names.length <= 4 ? 2 : 3;
+
+  const area = Number(data.area) || 100;
+  const cols = names.length <= 2 ? 2 : 3;
   const rows = Math.ceil(names.length / cols);
-  const cellW = 220, cellH = 145, pad = 34;
-  const width = cols * cellW + pad * 2;
-  const height = rows * cellH + pad * 2 + 48;
-  const colors = ['#f1e6d5','#e7eee7','#eee8f3','#f4eadf','#e6edf1','#f2eddf'];
-  const roomArea = totalArea / names.length;
-  let cells = '';
-  names.forEach((name, i) => {
-    const x = pad + (i % cols) * cellW;
-    const y = pad + Math.floor(i / cols) * cellH + 35;
-    const label = name.replace(/[<>&"']/g, '').slice(0, 32);
-    cells += `<rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" fill="${colors[i % colors.length]}" stroke="#5d554a" stroke-width="3"/>`;
-    cells += `<text x="${x+cellW/2}" y="${y+cellH/2-5}" text-anchor="middle" font-size="15" font-weight="600" fill="#302d28">${label}</text>`;
-    cells += `<text x="${x+cellW/2}" y="${y+cellH/2+20}" text-anchor="middle" font-size="12" fill="#766b5d">≈ ${roomArea.toFixed(1)} м²</text>`;
+
+  const totalW = Math.sqrt(area * cols / rows);
+  const totalH = area / totalW;
+  const roomW = totalW / cols;
+  const roomH = totalH / rows;
+
+  const scale = 65;
+  const x0 = 100;
+  const y0 = 115;
+  const cw = roomW * scale;
+  const ch = roomH * scale;
+  const width = x0 + totalW * scale + 100;
+  const height = y0 + totalH * scale + 110;
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;",
+    '"': "&quot;", "'": "&apos;"
+  })[c]);
+
+  let rooms = "";
+  let walls = "";
+  let doors = "";
+  let windows = "";
+  let labels = "";
+
+  const count = cols * rows;
+  const cellArea = area / count;
+
+  for (let i = 0; i < count; i++) {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const x = x0 + col * cw;
+    const y = y0 + row * ch;
+
+    const name = names[i] || "Холл / общая зона";
+
+    rooms += `
+      <rect x="${x}" y="${y}" width="${cw}" height="${ch}"
+        fill="#fbfaf7" stroke="none"/>
+    `;
+
+    labels += `
+      <text x="${x + cw/2}" y="${y + ch/2 - 8}"
+        text-anchor="middle" font-size="15"
+        font-weight="bold" fill="#302d28">
+        ${esc(name)}
+      </text>
+      <text x="${x + cw/2}" y="${y + ch/2 + 15}"
+        text-anchor="middle" font-size="12" fill="#766b5d">
+        ${roomW.toFixed(2)} × ${roomH.toFixed(2)} м
+      </text>
+      <text x="${x + cw/2}" y="${y + ch/2 + 34}"
+        text-anchor="middle" font-size="12" fill="#766b5d">
+        ${cellArea.toFixed(1)} м²
+      </text>
+    `;
+
+    // Двери между комнатами
+    if (col > 0) {
+      const dx = x;
+      const dy = y + ch / 2;
+      const gap = Math.min(45, ch * 0.3);
+
+      doors += `
+        <line x1="${dx}" y1="${dy-gap/2}"
+          x2="${dx}" y2="${dy+gap/2}"
+          stroke="#fbfaf7" stroke-width="9"/>
+        <line x1="${dx}" y1="${dy-gap/2}"
+          x2="${dx+gap}" y2="${dy-gap/2}"
+          stroke="#9b7951" stroke-width="2"/>
+        <path d="M ${dx+gap} ${dy-gap/2}
+          A ${gap} ${gap} 0 0 0 ${dx} ${dy+gap/2}"
+          fill="none" stroke="#9b7951" stroke-width="2"/>
+      `;
+    }
+
+    if (row > 0) {
+      const dx = x + cw / 2;
+      const dy = y;
+      const gap = Math.min(45, cw * 0.3);
+
+      doors += `
+        <line x1="${dx-gap/2}" y1="${dy}"
+          x2="${dx+gap/2}" y2="${dy}"
+          stroke="#fbfaf7" stroke-width="9"/>
+        <line x1="${dx-gap/2}" y1="${dy}"
+          x2="${dx-gap/2}" y2="${dy+gap}"
+          stroke="#9b7951" stroke-width="2"/>
+        <path d="M ${dx-gap/2} ${dy+gap}
+          A ${gap} ${gap} 0 0 1 ${dx+gap/2} ${dy}"
+          fill="none" stroke="#9b7951" stroke-width="2"/>
+      `;
+    }
+
+    // Окна во внешних стенах
+    if (row === 0) {
+      const wx = x + cw / 2;
+      windows += `
+        <line x1="${wx-25}" y1="${y0}"
+          x2="${wx+25}" y2="${y0}"
+          stroke="#fbfaf7" stroke-width="10"/>
+        <line x1="${wx-25}" y1="${y0-3}"
+          x2="${wx+25}" y2="${y0-3}"
+          stroke="#4599b7" stroke-width="3"/>
+        <line x1="${wx-25}" y1="${y0+3}"
+          x2="${wx+25}" y2="${y0+3}"
+          stroke="#4599b7" stroke-width="3"/>
+      `;
+    }
+  }
+
+  // Внутренние перегородки с проёмами дверей
+  for (let c = 1; c < cols; c++) {
+    const x = x0 + c * cw;
+    for (let r = 0; r < rows; r++) {
+      const y = y0 + r * ch;
+      const mid = y + ch / 2;
+      const gap = Math.min(45, ch * 0.3);
+
+      walls += `
+        <line x1="${x}" y1="${y}"
+          x2="${x}" y2="${mid-gap/2}"
+          stroke="#292923" stroke-width="6"/>
+        <line x1="${x}" y1="${mid+gap/2}"
+          x2="${x}" y2="${y+ch}"
+          stroke="#292923" stroke-width="6"/>
+      `;
+    }
+  }
+
+  for (let r = 1; r < rows; r++) {
+    const y = y0 + r * ch;
+    for (let c = 0; c < cols; c++) {
+      const x = x0 + c * cw;
+      const mid = x + cw / 2;
+      const gap = Math.min(45, cw * 0.3);
+
+      walls += `
+        <line x1="${x}" y1="${y}"
+          x2="${mid-gap/2}" y2="${y}"
+          stroke="#292923" stroke-width="6"/>
+        <line x1="${mid+gap/2}" y1="${y}"
+          x2="${x+cw}" y2="${y}"
+          stroke="#292923" stroke-width="6"/>
+      `;
+    }
+  }
+
+  // Внешний контур
+  const outline = `
+    <rect x="${x0}" y="${y0}"
+      width="${totalW*scale}" height="${totalH*scale}"
+      fill="none" stroke="#292923" stroke-width="9"/>
+  `;
+
+  // Общие размерные линии
+  const dimensions = `
+    <line x1="${x0}" y1="${y0-35}"
+      x2="${x0+totalW*scale}" y2="${y0-35}"
+      stroke="#766b5d" stroke-width="1"/>
+    <text x="${x0+totalW*scale/2}" y="${y0-43}"
+      text-anchor="middle" font-size="14" fill="#302d28">
+      ${totalW.toFixed(2)} м
+    </text>
+
+    <line x1="${x0-35}" y1="${y0}"
+      x2="${x0-35}" y2="${y0+totalH*scale}"
+      stroke="#766b5d" stroke-width="1"/>
+    <text x="${x0-45}" y="${y0+totalH*scale/2}"
+      text-anchor="middle" font-size="14"
+      transform="rotate(-90 ${x0-45} ${y0+totalH*scale/2})"
+      fill="#302d28">
+      ${totalH.toFixed(2)} м
+    </text>
+  `;
+
+  const svg = `
+  <svg xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 ${width} ${height}"
+    width="${width}" height="${height}">
+
+    <rect width="100%" height="100%" fill="#ffffff"/>
+
+    <text x="${width/2}" y="30"
+      text-anchor="middle" font-size="19"
+      font-weight="bold" fill="#292923">
+      ${esc(data.title || "План здания")}
+    </text>
+
+    <text x="${width/2}" y="55"
+      text-anchor="middle" font-size="13" fill="#766b5d">
+      2D ПЛАН · ${area} м² · ${Number(data.floors) || 1} этаж
+    </text>
+
+    ${rooms}
+    ${walls}
+    ${doors}
+    ${windows}
+    ${outline}
+    ${labels}
+    ${dimensions}
+
+  </svg>`;
+
+  const wrap = document.createElement("section");
+  wrap.style.cssText =
+    "margin-top:24px;padding:18px;background:#f8f7f3;border:1px solid #e5ddcf;border-radius:14px;overflow:auto";
+
+  const heading = document.createElement("h3");
+  heading.textContent = "Архитектурная 2D-планировка";
+
+  const note = document.createElement("p");
+  note.textContent =
+    "Предварительная автоматическая схема. Размеры рассчитаны по общей площади и числу помещений. Для рабочего проекта требуется уточнение расположения проёмов и конструкций.";
+
+  const holder = document.createElement("div");
+  holder.style.cssText = "overflow:auto;text-align:center";
+  holder.innerHTML = svg;
+
+  const btn = document.createElement("button");
+  btn.className = "btn btn-gold";
+  btn.textContent = "Скачать план PNG";
+
+  btn.addEventListener("click", () => {
+    const blob = new Blob([svg], {
+      type: "image/svg+xml;charset=utf-8"
+    });
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = width * 2;
+      canvas.height = height * 2;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(2, 2);
+      ctx.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+
+      const link = document.createElement("a");
+      link.href = canvas.toDataURL("image/png");
+      link.download = "ArchiAI-2D-plan.png";
+      link.click();
+    };
+
+    img.onerror = () => URL.revokeObjectURL(url);
+    img.src = url;
   });
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}"><rect width="100%" height="100%" fill="#fbfaf7"/><text x="${width/2}" y="24" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#302d28">${data.title.replace(/[<>&"']/g,'')} · ${data.area} м²</text>${cells}<rect x="${pad}" y="${pad+35}" width="${cols*cellW}" height="${rows*cellH}" fill="none" stroke="#292923" stroke-width="8"/></svg>`;
-  const wrap = document.createElement('section');
-  wrap.style.cssText = 'margin-top:24px;padding:18px;background:#f8f7f3;border:1px solid #e5ddcf;border-radius:14px;overflow:auto';
-  const h = document.createElement('h3'); h.textContent = 'Предварительная 2D-схема помещений';
-  const note = document.createElement('p'); note.textContent = 'Концептуальная схема для визуализации состава помещений. Это не рабочий архитектурный чертёж: реальные размеры, стены, проёмы и конструктивные решения требуют уточнения.';
-  note.style.cssText = 'font-size:13px;color:#766b5d;line-height:1.5';
-  const holder = document.createElement('div'); holder.style.cssText = 'min-width:320px;text-align:center'; holder.innerHTML = svg;
-  const btn = document.createElement('button'); btn.className = 'btn btn-gold'; btn.type='button'; btn.textContent='Скачать схему PNG';
-  btn.addEventListener('click', () => {
-    const blob = new Blob([svg], {type:'image/svg+xml;charset=utf-8'});
-    const url = URL.createObjectURL(blob); const img = new Image();
-    img.onload = () => { const canvas=document.createElement('canvas'); canvas.width=width*2; canvas.height=height*2; const ctx=canvas.getContext('2d'); ctx.scale(2,2); ctx.drawImage(img,0,0); URL.revokeObjectURL(url); const a=document.createElement('a'); a.href=canvas.toDataURL('image/png'); a.download='ArchiAI-plan-scheme.png'; a.click(); };
-    img.onerror = () => URL.revokeObjectURL(url); img.src=url;
-  });
-  wrap.append(h,note,holder,btn); target.appendChild(wrap);
+
+  wrap.append(heading, note, holder, btn);
+  target.appendChild(wrap);
 }
+
 
 async function runProjectTask(task, data, resultId, title, type) {
   const result = document.getElementById(resultId);
