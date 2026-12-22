@@ -1068,22 +1068,6 @@ input:focus, textarea:focus, select:focus {
       </button>
     </div>
 
-   
-<button class="btn btn-light" onclick="logoutUser()" style="margin-top:25px">
-  Выйти из аккаунта
-</button>
-
-<div id="profileMessage" class="auth-message"></div>
-
-<!-- TELEGRAM -->
-<div class="profile-extra">
-  <h3>Связь с ArchiAI</h3>
-  <p>Наш Telegram-помощник всегда готов помочь.</p>
-  <a class="btn btn-gold telegram-button"
-    href="https://t.me/ArchiAI_Anel_bot" 
-     target="_blank" rel="noopener">
-    ✈ Открыть Telegram
-  </a>
 </div>
 
 <!-- ОТЗЫВ -->
@@ -1100,9 +1084,26 @@ input:focus, textarea:focus, select:focus {
   </form>
   <div id="feedbackMessage" class="auth-message"></div>
 </div>
+
+<!-- TELEGRAM -->
+<div class="profile-extra">
+  <h3>Связь с ArchiAI</h3>
+  <p>Наш Telegram-помощник всегда готов помочь.</p>
+  <a class="btn btn-gold telegram-button"
+     href="https://t.me/ArchiAI_Anel_bot"
+     target="_blank" rel="noopener">
+    ✈ Открыть Telegram
+  </a>
+</div>
   </div>
 </section>
 
+   
+<button class="btn btn-light" onclick="logoutUser()" style="margin-top:25px">
+  Выйти из аккаунта
+</button>
+
+<div id="profileMessage" class="auth-message"></
 
 <!-- СТРАНИЦА МОИХ ПРОЕКТОВ -->
 <section class="page" id="projects">
@@ -2610,9 +2611,89 @@ async function loadAdminData() {
 // 17. ЗАПУСК
 // ======================================
 
+  // ОТПРАВКА ОТЗЫВА
+async function submitFeedback(event) {
+  event.preventDefault();
+
+  const message = document.getElementById("feedbackText").value.trim();
+  const output = document.getElementById("feedbackMessage");
+
+  if (!db || !currentUser) {
+    showMessage("feedbackMessage", "Войдите в аккаунт, чтобы отправить отзыв.");
+    return;
+  }
+
+  if (!message) {
+    showMessage("feedbackMessage", "Напишите отзыв.");
+    return;
+  }
+
+  const button = event.target.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = "Отправка...";
+
+  try {
+    const { error } = await db.from("feedback").insert({
+      user_id: currentUser.id,
+      email: currentUser.email,
+      message: message
+    });
+
+    if (error) throw error;
+
+    document.getElementById("feedbackForm").reset();
+    showMessage("feedbackMessage", "Спасибо! Ваш отзыв успешно отправлен.");
+  } catch (error) {
+    showMessage("feedbackMessage", "Не удалось отправить отзыв: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Отправить отзыв";
+  }
+}
+
+// ЗАГРУЗКА ОТЗЫВОВ ДЛЯ АДМИНИСТРАТОРА
+async function loadAdminFeedback() {
+  const table = document.getElementById("adminFeedbackTable");
+  if (!table || !db || currentUser?.app_metadata?.role !== "admin") return;
+
+  const { data, error } = await db
+    .from("feedback")
+    .select("email,message,created_at")
+    .order("created_at", { ascending: false })
+    .limit(50);
+
+  table.replaceChildren();
+
+  if (error) {
+    table.textContent = "Не удалось загрузить отзывы.";
+    return;
+  }
+
+  if (!data?.length) {
+    table.innerHTML = '<tr><td colspan="3">Отзывов пока нет.</td></tr>';
+    return;
+  }
+
+  data.forEach(item => {
+    const tr = document.createElement("tr");
+    const email = document.createElement("td");
+    const message = document.createElement("td");
+    const date = document.createElement("td");
+
+    email.textContent = item.email || "Не указан";
+    message.textContent = item.message;
+    date.textContent = new Date(item.created_at).toLocaleString("ru-RU");
+
+    tr.append(email, message, date);
+    table.appendChild(tr);
+  });
+}
 document.addEventListener("DOMContentLoaded", async () => {
   changeAreaShape();
   await initializeApp();
+
+  document.getElementById("feedbackForm")
+    ?.addEventListener("submit", submitFeedback);
 });
 </script>
 </body>
