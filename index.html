@@ -468,6 +468,79 @@ input:focus, textarea:focus, select:focus {
     text-align: center;
   }
 }
+ /* Верхняя панель ArchiAI */
+.topbar {
+  min-height: 82px;
+  height: auto;
+  padding: 14px 5%;
+  gap: 25px;
+}
+
+.logo {
+  flex-shrink: 0;
+  gap: 12px;
+  font-size: 22px;
+}
+
+.nav {
+  gap: 24px;
+  flex: 1;
+  justify-content: center;
+}
+
+.nav a {
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.header-actions {
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+@media(max-width: 850px) {
+  .topbar {
+    min-height: 72px;
+    padding: 12px 4%;
+    gap: 10px;
+  }
+
+  .header-actions {
+    margin-left: auto;
+    gap: 7px;
+  }
+
+  .menu-toggle {
+    margin-left: 5px;
+  }
+}
+
+@media(max-width: 560px) {
+  .topbar {
+    padding: 12px 4%;
+    gap: 8px;
+  }
+
+  .logo {
+    font-size: 17px;
+    gap: 7px;
+  }
+
+  .logo-symbol {
+    width: 34px;
+    height: 34px;
+    font-size: 20px;
+  }
+
+  .header-actions .btn {
+    padding: 9px 10px;
+    font-size: 10px;
+  }
+
+  .menu-toggle {
+    font-size: 23px;
+  }
+}
 </style>
 </head>
 
