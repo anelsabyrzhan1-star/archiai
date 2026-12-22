@@ -372,18 +372,49 @@ a {
 }
 
 @media(max-width:560px) {
-  .topbar { padding: 0 5%; }
-  .logo { font-size: 18px; }
-  .header-actions .btn { padding: 10px 12px; font-size: 11px; }
+  .topbar {
+    height: auto;
+    padding: 14px 5%;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .header-actions {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .header-actions .btn {
+    padding: 9px 12px;
+    font-size: 11px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
   .container { width: 90%; }
   .hero h1 { font-size: 43px; }
   .hero-description { font-size: 14px; }
   .tools-grid, .benefit-grid { grid-template-columns: 1fr; }
   .tool-card { min-height: 180px; }
-  .section-heading { align-items: flex-start; flex-direction: column; }
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
   .section-heading h2 { font-size: 29px; }
-  .footer { flex-direction: column; align-items: flex-start; }
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
+
 </style>
 </head>
 
