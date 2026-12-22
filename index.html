@@ -403,8 +403,12 @@ a {
   </nav>
 
   <div class="header-actions">
-    <button class="btn btn-light" onclick="showPage('login')">Войти</button>
-    <button class="btn btn-gold" onclick="showPage('register')">Регистрация</button>
+    <button class="btn btn-light" id="loginNavBtn" onclick="showPage('login')">Войти</button>
+    <button class="btn btn-gold" id="registerNavBtn" onclick="showPage('register')">Регистрация</button>
+    <button class="btn btn-light" id="profileNavBtn" style="display:none" onclick="showPage('profile')">Мой профиль</button>
+    <button class="btn btn-gold" id="adminNavBtn" style="display:none" onclick="showPage('admin')">Админ-панель</button>
+    <button class="btn btn-light" id="logoutNavBtn" style="display:none" onclick="logoutUser()">Выйти</button>
+    <a class="btn btn-light" href="https://t.me/ArchiAI_Assistant_bot" target="_blank" rel="noopener">Telegram</a>
     <button class="menu-toggle" onclick="toggleMenu()">☰</button>
   </div>
 </header>
@@ -776,6 +780,15 @@ a {
         <span class="online-status">● Готов к работе</span>
       </div>
 
+      <div class="chat-history-panel" style="margin:18px 0;padding:14px;background:#f7f4ed;border:1px solid #e9e1d3;border-radius:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <strong>Мои переписки</strong>
+          <button type="button" class="btn btn-light" onclick="startNewChat()">+ Новый чат</button>
+        </div>
+        <div id="chatHistoryList" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <span style="color:var(--muted);font-size:13px">Войдите, чтобы сохранять историю.</span>
+        </div>
+      </div>
       <div class="chat-messages" id="chatMessages">
         <div class="message ai-message">
           Здравствуйте! Я ArchiAI, ваш помощник по архитектуре и дизайну.
@@ -1479,6 +1492,7 @@ const SUPABASE_KEY = "sb_publishable_zlCDSpeKhgvdZnH4dei7YQ_FrfsS2M5";
 let db = null;
 let currentUser = null;
 let currentProfile = null;
+let activeConversationId = null;
 
 if (
   window.supabase &&
@@ -1512,6 +1526,7 @@ function showPage(pageId) {
 
   if (pageId === "profile") updateProfile();
   if (pageId === "projects") loadProjects();
+  if (pageId === "assistant") loadChatHistory();
   if (pageId === "admin") checkAdminAccess();
 }
 
@@ -1535,6 +1550,20 @@ function escapeHTML(value) {
     '"': "&quot;",
     "'": "&#39;"
   })[char]);
+}
+
+function updateAuthUI() {
+  const signedIn = !!currentUser;
+  const isAdmin = currentUser?.app_metadata?.role === "admin";
+  const setVisible = (id, visible) => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = visible ? "inline-flex" : "none";
+  };
+  setVisible("loginNavBtn", !signedIn);
+  setVisible("registerNavBtn", !signedIn);
+  setVisible("profileNavBtn", signedIn);
+  setVisible("logoutNavBtn", signedIn);
+  setVisible("adminNavBtn", signedIn && isAdmin);
 }
 
 // ======================================
@@ -1573,6 +1602,7 @@ async function registerUser(event) {
     if (data.session) {
       currentUser = data.user;
       currentProfile = data.user.user_metadata;
+      updateAuthUI();
       showMessage("registerMessage", "Регистрация успешна!");
       updateProfile();
       setTimeout(() => showPage("profile"), 900);
@@ -1613,6 +1643,7 @@ async function loginUser(event) {
 
     currentUser = data.user;
     currentProfile = data.user.user_metadata || {};
+    updateAuthUI();
 
     showMessage("loginMessage", "Вы успешно вошли!");
     updateProfile();
@@ -1651,19 +1682,12 @@ async function updateProfile() {
   document.getElementById("profileAvatar").textContent =
     name.charAt(0).toUpperCase();
 
-  let role = "Пользователь";
-
-  if (db) {
-    const { data } = await db
-      .from("user_roles")
-      .select("role")
-      .eq("user_id", currentUser.id)
-      .maybeSingle();
-
-    if (data?.role === "admin") role = "Администратор";
-  }
+  const role = currentUser.app_metadata?.role === "admin"
+    ? "Администратор"
+    : "Пользователь";
 
   document.getElementById("profileRole").textContent = role;
+  updateAuthUI();
 }
 
 async function logoutUser() {
@@ -1678,6 +1702,8 @@ async function logoutUser() {
 
   currentUser = null;
   currentProfile = null;
+  activeConversationId = null;
+  updateAuthUI();
   showPage("home");
 }
 
@@ -1697,10 +1723,12 @@ async function initializeApp() {
     currentUser = data.session.user;
     currentProfile = currentUser.user_metadata || {};
   }
+  updateAuthUI();
 
   db.auth.onAuthStateChange((_event, session) => {
     currentUser = session?.user || null;
     currentProfile = currentUser?.user_metadata || null;
+    updateAuthUI();
   });
 }
 
@@ -2005,17 +2033,115 @@ function calculateArea(event) {
 // 14. AI-ЧАТ
 // ======================================
 
+async function createConversationIfNeeded(firstText) {
+  if (activeConversationId) return activeConversationId;
+  const title = (firstText || "Новый чат").replace(/\s+/g, " ").slice(0, 64) || "Новый чат";
+  const { data, error } = await db.from("chat_conversations")
+    .insert({ user_id: currentUser.id, title })
+    .select("id")
+    .single();
+  if (error) throw error;
+  activeConversationId = data.id;
+  await loadChatHistory();
+  return activeConversationId;
+}
+
+async function saveChatMessage(role, content) {
+  if (!db || !currentUser || !activeConversationId) return;
+  const { error } = await db.from("chat_messages").insert({
+    conversation_id: activeConversationId,
+    user_id: currentUser.id,
+    role,
+    content
+  });
+  if (error) console.error("Не удалось сохранить сообщение:", error.message);
+  await db.from("chat_conversations")
+    .update({ updated_at: new Date().toISOString() })
+    .eq("id", activeConversationId)
+    .eq("user_id", currentUser.id);
+}
+
+async function loadChatHistory() {
+  const list = document.getElementById("chatHistoryList");
+  if (!list) return;
+  if (!db || !currentUser) {
+    list.textContent = "Войдите, чтобы сохранять и открывать свои переписки.";
+    return;
+  }
+  list.textContent = "Загрузка истории...";
+  const { data, error } = await db.from("chat_conversations")
+    .select("id,title,updated_at")
+    .eq("user_id", currentUser.id)
+    .order("updated_at", { ascending: false })
+    .limit(30);
+  if (error) {
+    list.textContent = "Не удалось загрузить историю переписок.";
+    return;
+  }
+  list.innerHTML = "";
+  if (!data?.length) {
+    list.textContent = "Сохранённых переписок пока нет.";
+    return;
+  }
+  data.forEach(chat => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn btn-light";
+    button.textContent = chat.title || "Новый чат";
+    button.style.maxWidth = "220px";
+    button.style.overflow = "hidden";
+    button.style.textOverflow = "ellipsis";
+    button.onclick = () => openConversation(chat.id);
+    list.appendChild(button);
+  });
+}
+
+async function openConversation(id) {
+  if (!db || !currentUser) return;
+  const { data: conversation, error: conversationError } = await db.from("chat_conversations")
+    .select("id")
+    .eq("id", id)
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+  if (conversationError || !conversation) return;
+  const { data, error } = await db.from("chat_messages")
+    .select("role,content,created_at")
+    .eq("conversation_id", id)
+    .eq("user_id", currentUser.id)
+    .order("created_at", { ascending: true });
+  if (error) return;
+  activeConversationId = id;
+  const messages = document.getElementById("chatMessages");
+  messages.innerHTML = "";
+  (data || []).forEach(item => {
+    const el = document.createElement("div");
+    el.className = "message " + (item.role === "user" ? "user-message" : "ai-message");
+    el.textContent = item.content;
+    messages.appendChild(el);
+  });
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function startNewChat() {
+  activeConversationId = null;
+  const messages = document.getElementById("chatMessages");
+  messages.innerHTML = "";
+  const welcome = document.createElement("div");
+  welcome.className = "message ai-message";
+  welcome.textContent = "Здравствуйте! Я ArchiAI, ваш помощник по архитектуре и дизайну. Опишите задачу, и я помогу вам разобраться с ней.";
+  messages.appendChild(welcome);
+  document.getElementById("chatInput")?.focus();
+}
+
 async function sendMessage(event) {
   event.preventDefault();
-
   const input = document.getElementById("chatInput");
   const messages = document.getElementById("chatMessages");
   const text = input.value.trim();
-
   if (!text) return;
 
   if (!currentUser) {
-    alert("Войдите в аккаунт, чтобы пользоваться AI-помощником.");
+    alert("Войдите в аккаунт, чтобы пользоваться AI-помощником и сохранять историю.");
     showPage("login");
     return;
   }
@@ -2024,28 +2150,24 @@ async function sendMessage(event) {
   userMessage.className = "message user-message";
   userMessage.textContent = text;
   messages.appendChild(userMessage);
-
   input.value = "";
 
   const loading = document.createElement("div");
   loading.className = "message ai-message";
   loading.textContent = "ArchiAI готовит ответ...";
   messages.appendChild(loading);
-
   messages.scrollTop = messages.scrollHeight;
 
   try {
-    const answer = await askArchitectureAI(
-      "Ответь на вопрос пользователя: " + text,
-      {}
-    );
-
+    await createConversationIfNeeded(text);
+    await saveChatMessage("user", text);
+    const answer = await askArchitectureAI("Ответь на вопрос пользователя: " + text, {});
     loading.textContent = answer;
-
+    await saveChatMessage("assistant", answer);
+    await loadChatHistory();
   } catch (error) {
     loading.textContent = "Ошибка: " + error.message;
   }
-
   messages.scrollTop = messages.scrollHeight;
 }
 
@@ -2157,48 +2279,28 @@ function filterProjects() {
 async function checkAdminAccess() {
   const message = document.getElementById("adminAccessMessage");
   const content = document.getElementById("adminContent");
-
   content.style.display = "none";
 
   if (!db || !currentUser) {
     message.textContent = "Для доступа к панели администратора необходимо войти.";
+    showPage("login");
     return;
   }
 
-  try {
-    const { data, error } = await db
-      .from("user_roles")
-      .select("role")
-      .eq("user_id", currentUser.id)
-      .maybeSingle();
-
-    if (error) throw error;
-
-    if (data?.role !== "admin") {
-      message.textContent = "Доступ закрыт. У вашей учётной записи нет прав администратора.";
-      return;
-    }
-
-    message.textContent = "Доступ администратора подтверждён.";
-    content.style.display = "block";
-
-    await loadAdminData();
-
-  } catch (error) {
-    message.textContent = "Не удалось проверить права: " + error.message;
+  if (currentUser.app_metadata?.role !== "admin") {
+    message.textContent = "Доступ закрыт. У вашей учётной записи нет прав администратора.";
+    return;
   }
+
+  message.textContent = "Доступ администратора подтверждён.";
+  content.style.display = "block";
+  await loadAdminData();
 }
 
 async function loadAdminData() {
   if (!db || !currentUser) return;
 
-  const { data: roleData, error: roleError } = await db
-    .from("user_roles")
-    .select("role")
-    .eq("user_id", currentUser.id)
-    .maybeSingle();
-
-  if (roleError || roleData?.role !== "admin") {
+  if (currentUser.app_metadata?.role !== "admin") {
     document.getElementById("adminAccessMessage").textContent =
       "Доступ запрещён.";
     document.getElementById("adminContent").style.display = "none";
@@ -2213,11 +2315,34 @@ async function loadAdminData() {
     document.getElementById("adminProjectCount").textContent = count ?? 0;
   }
 
-  document.getElementById("adminUserCount").textContent =
-    "Данные через защищённый сервер";
+  const usersTable = document.getElementById("adminUsersTable");
+  usersTable.innerHTML = '<tr><td colspan="4">Загрузка пользователей...</td></tr>';
+  const { data: usersResult, error: usersError } = await db.functions.invoke("archiai-admin-users", {
+    method: "GET"
+  });
 
-  document.getElementById("adminUsersTable").innerHTML =
-    '<tr><td colspan="4">Для просмотра пользователей подключите защищённую функцию archiai-admin-users.</td></tr>';
+  if (usersError || usersResult?.error) {
+    usersTable.innerHTML = '<tr><td colspan="4">Не удалось загрузить пользователей. Проверьте вход и права администратора.</td></tr>';
+    document.getElementById("adminUserCount").textContent = "Ошибка";
+  } else {
+    const users = usersResult?.users || [];
+    document.getElementById("adminUserCount").textContent = usersResult?.count ?? users.length;
+    usersTable.innerHTML = "";
+    users.forEach(user => {
+      const row = document.createElement("tr");
+      const name = document.createElement("td");
+      const email = document.createElement("td");
+      const role = document.createElement("td");
+      const status = document.createElement("td");
+      name.textContent = user.name || user.id;
+      email.textContent = user.email || "Не указан";
+      role.textContent = user.role || "Пользователь";
+      status.textContent = user.last_sign_in_at ? "Входил" : "Ещё не входил";
+      row.append(name, email, role, status);
+      usersTable.appendChild(row);
+    });
+    if (!users.length) usersTable.innerHTML = '<tr><td colspan="4">Пользователей пока нет.</td></tr>';
+  }
 
   const { data: projects, error: projectsError } = await db
     .from("projects")
