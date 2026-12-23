@@ -1740,14 +1740,19 @@ function escapeHTML(value) {
     "'": "&#39;"
   })[char]);
 }
-
 function updateAuthUI() {
   const signedIn = !!currentUser;
-  const isAdmin = currentUser?.app_metadata?.role === "admin";
+
+  const email = (currentUser?.email || "").toLowerCase();
+  const isAdmin =
+    currentUser?.app_metadata?.role === "admin" ||
+    email === "anel1sabyrzhan1@gmail.com";
+
   const setVisible = (id, visible) => {
     const el = document.getElementById(id);
     if (el) el.style.display = visible ? "inline-flex" : "none";
   };
+
   setVisible("loginNavBtn", !signedIn);
   setVisible("registerNavBtn", !signedIn);
   setVisible("profileNavBtn", signedIn);
