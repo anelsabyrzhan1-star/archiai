@@ -2725,6 +2725,7 @@ function filterProjects() {
   renderProjects(filtered);
 }
 
+  
 // ======================================
 // 16. АДМИН-ПАНЕЛЬ
 // ======================================
@@ -2732,23 +2733,50 @@ function filterProjects() {
 async function checkAdminAccess() {
   const message = document.getElementById("adminAccessMessage");
   const content = document.getElementById("adminContent");
+
+  if (!message || !content) return;
+
   content.style.display = "none";
 
-  if (!db || !currentUser) {
-    message.textContent = "Для доступа к панели администратора необходимо войти.";
-    showPage("login");
+  if (!db) {
+    message.textContent = "Ошибка подключения к Supabase.";
     return;
   }
 
-  if (currentUser.app_metadata?.role !== "admin") {
-    message.textContent = "Доступ закрыт. У вашей учётной записи нет прав администратора.";
-    return;
-  }
+  try {
+    const { data, error } = await db.auth.getUser();
 
-  message.textContent = "Доступ администратора подтверждён.";
-  content.style.display = "block";
-  await loadAdminData();
+    if (error) throw error;
+
+    currentUser = data.user;
+
+    if (!currentUser) {
+      message.textContent = "Для доступа необходимо войти.";
+      showPage("login");
+      return;
+    }
+
+    if (currentUser.app_metadata?.role !== "admin") {
+      message.textContent = "Доступ закрыт. Нет прав администратора.";
+      return;
+    }
+
+    updateAuthUI();
+
+    message.textContent = "Доступ администратора подтверждён.";
+    content.style.display = "block";
+
+    await loadAdminData();
+
+  } catch (error) {
+    message.textContent = "Ошибка проверки доступа: " + error.message;
+  }
 }
+
+
+// ======================================
+// ЗАГРУЗКА ДАННЫХ АДМИН-ПАНЕЛИ
+// ======================================
 
 async function loadAdminData() {
   if (!db || !currentUser) return;
@@ -2760,6 +2788,7 @@ async function loadAdminData() {
     return;
   }
 
+  // Количество проектов
   const { count, error } = await db
     .from("projects")
     .select("*", { count: "exact", head: true });
@@ -2768,35 +2797,56 @@ async function loadAdminData() {
     document.getElementById("adminProjectCount").textContent = count ?? 0;
   }
 
+  // Список пользователей
   const usersTable = document.getElementById("adminUsersTable");
-  usersTable.innerHTML = '<tr><td colspan="4">Загрузка пользователей...</td></tr>';
-  const { data: usersResult, error: usersError } = await db.functions.invoke("archiai-admin-users", {
-    method: "GET"
-  });
+
+  usersTable.innerHTML =
+    '<tr><td colspan="4">Загрузка пользователей...</td></tr>';
+
+  const { data: usersResult, error: usersError } =
+    await db.functions.invoke("archiai-admin-users", {
+      method: "GET"
+    });
 
   if (usersError || usersResult?.error) {
-    usersTable.innerHTML = '<tr><td colspan="4">Не удалось загрузить пользователей. Проверьте вход и права администратора.</td></tr>';
+    usersTable.innerHTML =
+      '<tr><td colspan="4">Не удалось загрузить пользователей. Проверьте права доступа.</td></tr>';
+
     document.getElementById("adminUserCount").textContent = "Ошибка";
+
   } else {
     const users = usersResult?.users || [];
-    document.getElementById("adminUserCount").textContent = usersResult?.count ?? users.length;
+
+    document.getElementById("adminUserCount").textContent =
+      usersResult?.count ?? users.length;
+
     usersTable.innerHTML = "";
+
     users.forEach(user => {
       const row = document.createElement("tr");
       const name = document.createElement("td");
       const email = document.createElement("td");
       const role = document.createElement("td");
       const status = document.createElement("td");
+
       name.textContent = user.name || user.id;
       email.textContent = user.email || "Не указан";
       role.textContent = user.role || "Пользователь";
-      status.textContent = user.last_sign_in_at ? "Входил" : "Ещё не входил";
+      status.textContent = user.last_sign_in_at
+        ? "Входил"
+        : "Ещё не входил";
+
       row.append(name, email, role, status);
       usersTable.appendChild(row);
     });
-    if (!users.length) usersTable.innerHTML = '<tr><td colspan="4">Пользователей пока нет.</td></tr>';
+
+    if (!users.length) {
+      usersTable.innerHTML =
+        '<tr><td colspan="4">Пользователей пока нет.</td></tr>';
+    }
   }
 
+  // Последние проекты
   const { data: projects, error: projectsError } = await db
     .from("projects")
     .select("title,description,created_at")
@@ -2804,10 +2854,12 @@ async function loadAdminData() {
     .limit(10);
 
   const table = document.getElementById("adminProjectsTable");
+
   table.innerHTML = "";
 
   if (projectsError) {
-    table.innerHTML = '<tr><td colspan="3">Не удалось загрузить проекты.</td></tr>';
+    table.innerHTML =
+      '<tr><td colspan="3">Не удалось загрузить проекты.</td></tr>';
     return;
   }
 
@@ -2818,19 +2870,21 @@ async function loadAdminData() {
     const date = document.createElement("td");
 
     let details = {};
+
     try {
       details = JSON.parse(project.description || "{}");
     } catch (_) {}
 
-    title.textContent = project.title;
+    title.textContent = project.title || "Без названия";
     type.textContent = details.type || "Проект";
-    date.textContent = new Date(project.created_at).toLocaleDateString("ru-RU");
+    date.textContent = new Date(project.created_at)
+      .toLocaleDateString("ru-RU");
 
     row.append(title, type, date);
     table.appendChild(row);
   });
 }
-
+ 
 // ======================================
 // 17. ЗАПУСК
 // ======================================
