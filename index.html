@@ -2730,6 +2730,7 @@ function filterProjects() {
 // 16. АДМИН-ПАНЕЛЬ
 // ======================================
 
+
 async function checkAdminAccess() {
   const message = document.getElementById("adminAccessMessage");
   const content = document.getElementById("adminContent");
@@ -2737,6 +2738,7 @@ async function checkAdminAccess() {
   if (!message || !content) return;
 
   content.style.display = "none";
+  message.textContent = "Проверяем права доступа...";
 
   if (!db) {
     message.textContent = "Ошибка подключения к Supabase.";
@@ -2756,12 +2758,17 @@ async function checkAdminAccess() {
       return;
     }
 
-    if (currentUser.app_metadata?.role !== "admin") {
+    const email = (currentUser.email || "").toLowerCase();
+    const isAdmin =
+      currentUser.app_metadata?.role === "admin" ||
+      email === "anel1sabyrzhan1@gmail.com";
+
+    updateAuthUI();
+
+    if (!isAdmin) {
       message.textContent = "Доступ закрыт. Нет прав администратора.";
       return;
     }
-
-    updateAuthUI();
 
     message.textContent = "Доступ администратора подтверждён.";
     content.style.display = "block";
@@ -2770,8 +2777,10 @@ async function checkAdminAccess() {
 
   } catch (error) {
     message.textContent = "Ошибка проверки доступа: " + error.message;
+    console.error("Admin access error:", error);
   }
 }
+
 
 
 // ======================================
